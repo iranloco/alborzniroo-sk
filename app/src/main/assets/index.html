@@ -1,0 +1,2346 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>سامانه کیلومتراژ لکوموتیورانان</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Tahoma', sans-serif;
+            background: linear-gradient(145deg, #f0f4f8 0%, #d9e2ec 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 32px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.30);
+            padding: 32px 36px 40px;
+            transition: all 0.2s;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(2px);
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 28px;
+            border-bottom: 2px solid #eef3f7;
+            padding-bottom: 18px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .header-logo {
+            height: 64px;
+            width: auto;
+            border-radius: 10px;
+            animation: logoFloat 3s ease-in-out infinite;
+            filter: drop-shadow(0 2px 8px rgba(26, 90, 122, 0.18));
+            transition: transform 0.3s ease;
+        }
+
+        .header-logo:hover {
+            transform: scale(1.06);
+        }
+
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        .header-text {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .header-main-title {
+            font-size: 20px;
+            font-weight: 800;
+            color: #0b2b40;
+            letter-spacing: -0.3px;
+        }
+
+        .header-sub-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #4e7a99;
+        }
+
+        .company-badge {
+            background: #e5f0fa;
+            color: #1a5a7a;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 6px 18px;
+            border-radius: 40px;
+            border: 1px solid #c0d9ed;
+        }
+
+        /* ============ Login Section ============ */
+        .login-section {
+            background: #f6faff;
+            border-radius: 18px;
+            padding: 24px 28px;
+            margin-bottom: 28px;
+            border: 1px solid #e4edf6;
+        }
+
+        .login-section .login-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            gap: 18px;
+        }
+
+        .login-section .field-group {
+            flex: 1 1 180px;
+            min-width: 150px;
+        }
+
+        .login-section .field-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #2c4b62;
+            margin-bottom: 5px;
+        }
+
+        .login-section .field-group select,
+        .login-section .field-group input {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 12px;
+            border: 1.5px solid #d3dfea;
+            background: #ffffff;
+            font-size: 15px;
+            font-family: inherit;
+            color: #0b2b40;
+            transition: 0.2s;
+            outline: none;
+            appearance: auto;
+        }
+
+        .login-section .field-group select:focus,
+        .login-section .field-group input:focus {
+            border-color: #1a7a9e;
+            box-shadow: 0 0 0 4px rgba(26, 122, 158, 0.12);
+        }
+
+        .login-section .btn {
+            flex: 0 0 auto;
+            padding: 10px 32px;
+            min-width: 100px;
+        }
+
+        /* ============ Search unique code ============ */
+        .search-code-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            gap: 12px;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px dashed #d3dfea;
+        }
+
+        .search-code-row .field-group {
+            flex: 1 1 160px;
+            min-width: 130px;
+        }
+
+        .search-code-row .field-group input {
+            padding: 10px 14px;
+            border-radius: 12px;
+            border: 1.5px solid #d3dfea;
+            background: #ffffff;
+            font-size: 15px;
+            font-family: inherit;
+            color: #0b2b40;
+            transition: 0.2s;
+            outline: none;
+            width: 100%;
+        }
+
+        .search-code-row .field-group input:focus {
+            border-color: #1a7a9e;
+            box-shadow: 0 0 0 4px rgba(26, 122, 158, 0.12);
+        }
+
+        .search-code-row .btn {
+            padding: 10px 28px;
+            min-width: 80px;
+            font-size: 14px;
+        }
+
+        .search-result-msg {
+            width: 100%;
+            font-size: 13px;
+            font-weight: 500;
+            margin-top: 4px;
+            min-height: 20px;
+        }
+
+        .search-result-msg.success { color: #1a7a5a; }
+        .search-result-msg.error   { color: #b33; }
+
+        .login-error {
+            width: 100%;
+            color: #b33;
+            font-weight: 600;
+            font-size: 14px;
+            margin-top: 6px;
+            display: none;
+        }
+
+        .login-hint {
+            width: 100%;
+            font-size: 12px;
+            color: #6f8ba0;
+            margin-top: 6px;
+        }
+
+        .admin-toggle {
+            width: 100%;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        .admin-toggle a {
+            color: #1a5a7a;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: underline;
+            font-size: 14px;
+        }
+
+        .admin-toggle a:hover { color: #0f4662; }
+
+        .admin-login-box {
+            margin-top: 16px;
+            padding: 16px 18px;
+            background: #eaf0f6;
+            border-radius: 14px;
+            border: 1px solid #c6dae9;
+            display: none;
+        }
+
+        .admin-login-box .login-row { gap: 12px; }
+
+        /* ============ Contact section ============ */
+        .contact-section {
+            background: #f6faff;
+            border-radius: 18px;
+            padding: 20px 24px;
+            margin-top: 16px;
+            border: 1px solid #e4edf6;
+        }
+
+        .contact-section .contact-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0b2b40;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .contact-section .contact-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            gap: 14px;
+        }
+
+        .contact-section .field-group {
+            flex: 1 1 200px;
+            min-width: 160px;
+        }
+
+        .contact-section .field-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #2c4b62;
+            margin-bottom: 5px;
+        }
+
+        .contact-section .field-group input {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 12px;
+            border: 1.5px solid #d3dfea;
+            background: #ffffff;
+            font-size: 15px;
+            font-family: inherit;
+            color: #0b2b40;
+            transition: 0.2s;
+            outline: none;
+        }
+
+        .contact-section .field-group input:focus {
+            border-color: #1a7a9e;
+            box-shadow: 0 0 0 4px rgba(26, 122, 158, 0.12);
+        }
+
+        .contact-section .btn {
+            padding: 10px 28px;
+            min-width: 80px;
+            font-size: 14px;
+        }
+
+        .contact-result {
+            margin-top: 14px;
+            padding: 12px 16px;
+            background: #ffffff;
+            border-radius: 12px;
+            border: 1px solid #d3dfea;
+            min-height: 50px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .contact-result .contact-item {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 20px;
+            font-size: 14px;
+            padding: 4px 0;
+            border-bottom: 1px dashed #eef3f7;
+        }
+
+        .contact-result .contact-item:last-child { border-bottom: none; }
+
+        .contact-result .contact-item .label {
+            font-weight: 600;
+            color: #2c4b62;
+            min-width: 80px;
+        }
+
+        .contact-result .contact-item .value {
+            color: #0b2b40;
+            font-weight: 500;
+        }
+
+        .contact-result .no-result {
+            color: #6f8ba0;
+            font-size: 14px;
+            text-align: center;
+            padding: 8px 0;
+        }
+
+        .contact-result .admin-hint {
+            font-size: 12px;
+            color: #1a7a5a;
+            margin-top: 6px;
+            border-top: 1px solid #e4edf6;
+            padding-top: 8px;
+        }
+
+        /* ============ Employee Info ============ */
+        .employee-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px 18px;
+            margin-top: 18px;
+            padding: 14px 18px;
+            background: #ffffff;
+            border-radius: 14px;
+            border: 1px dashed #b8cfdf;
+        }
+
+        .employee-info.flash {
+            animation: infoFlash 0.45s ease;
+        }
+
+        @keyframes infoFlash {
+            0% { opacity: 0.5; transform: translateY(4px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .employee-info .info-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .employee-info .info-item .label {
+            font-size: 11px;
+            font-weight: 600;
+            color: #6f8ba0;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .employee-info .info-item .value {
+            font-size: 16px;
+            font-weight: 700;
+            color: #0b2b40;
+            margin-top: 2px;
+        }
+
+        .employee-info .info-item .value.base-badge {
+            display: inline-block;
+            background: #d9e8f2;
+            padding: 0 14px;
+            border-radius: 30px;
+            font-size: 15px;
+            width: fit-content;
+        }
+
+        .admin-selector {
+            margin: 18px 0 8px;
+            display: none;
+        }
+
+        .admin-selector .field-group { max-width: 300px; }
+
+        .admin-selector .field-group label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #2c4b62;
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        .admin-selector .field-group select {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 12px;
+            border: 1.5px solid #d3dfea;
+            background: #ffffff;
+            font-size: 15px;
+            font-family: inherit;
+            color: #0b2b40;
+            transition: 0.2s;
+            outline: none;
+            appearance: auto;
+        }
+
+        .admin-selector .field-group select:focus {
+            border-color: #1a7a9e;
+            box-shadow: 0 0 0 4px rgba(26, 122, 158, 0.12);
+        }
+
+        /* ============ Inputs ============ */
+        .inputs-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 16px 20px;
+            margin: 24px 0 28px;
+            padding: 20px 18px;
+            background: #f9fcff;
+            border-radius: 18px;
+            border: 1px solid #e4edf6;
+        }
+
+        .inputs-section .field-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .inputs-section .field-group label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #2c4b62;
+            margin-bottom: 4px;
+        }
+
+        .inputs-section .field-group input {
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 1.5px solid #d3dfea;
+            background: #ffffff;
+            font-size: 15px;
+            font-family: inherit;
+            color: #0b2b40;
+            transition: 0.2s;
+            outline: none;
+            width: 100%;
+        }
+
+        .inputs-section .field-group input:focus {
+            border-color: #1a7a9e;
+            box-shadow: 0 0 0 4px rgba(26, 122, 158, 0.10);
+        }
+
+        .inputs-section .field-group input::placeholder {
+            color: #b0c8db;
+            font-size: 13px;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 4px;
+            margin-bottom: 28px;
+        }
+
+        /* ============ Buttons ============ */
+        .btn {
+            padding: 12px 36px;
+            border: none;
+            border-radius: 40px;
+            font-size: 16px;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex: 1 1 auto;
+            min-width: 120px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        /* Shimmer on hover */
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+            transition: left 0.6s ease;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .btn:hover::after {
+            left: 150%;
+        }
+
+        /* Pop / bounce animation on click */
+        .btn.pop-anim {
+            animation: btnPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1),
+                       btnGlow 0.7s ease-out;
+        }
+
+        @keyframes btnPop {
+            0%   { transform: scale(1); }
+            25%  { transform: scale(0.92); }
+            55%  { transform: scale(1.06); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes btnGlow {
+            0%   { box-shadow: 0 0 0 0 rgba(26, 122, 158, 0.55); }
+            70%  { box-shadow: 0 0 0 15px rgba(26, 122, 158, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(26, 122, 158, 0); }
+        }
+
+        /* Ripple element */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            transform: scale(0);
+            animation: rippleAnim 0.65s ease-out;
+            background: radial-gradient(circle, rgba(255,255,255,0.75) 0%, rgba(255,255,255,0.1) 70%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes rippleAnim {
+            to {
+                transform: scale(3.5);
+                opacity: 0;
+            }
+        }
+
+        .btn-primary {
+            background: #1a5a7a;
+            color: #ffffff;
+            box-shadow: 0 6px 14px rgba(26, 90, 122, 0.25);
+        }
+
+        .btn-primary:hover {
+            background: #0f4662;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px rgba(26, 90, 122, 0.30);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+            box-shadow: 0 4px 10px rgba(26, 90, 122, 0.20);
+        }
+
+        .btn-secondary {
+            background: #e5edf5;
+            color: #1a5a7a;
+        }
+
+        .btn-secondary:hover {
+            background: #d3e0ec;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: #d9534f;
+            color: #fff;
+        }
+
+        .btn-danger:hover { background: #c9302c; }
+
+        .btn-warning {
+            background: #f0ad4e;
+            color: #fff;
+        }
+
+        .btn-warning:hover { background: #ec971f; }
+
+        .btn-success {
+            background: #5cb85c;
+            color: #fff;
+        }
+
+        .btn-success:hover { background: #449d44; }
+
+        /* ============ Result Box ============ */
+        .result-box {
+            background: linear-gradient(135deg, #eaf4fb 0%, #dde9f3 100%);
+            border-radius: 20px;
+            padding: 24px 28px;
+            border: 1px solid #c6dae9;
+            margin-top: 6px;
+            transition: transform 0.2s;
+        }
+
+        .result-box.flash {
+            animation: resultPop 0.5s ease;
+        }
+
+        @keyframes resultPop {
+            0%   { transform: scale(1); }
+            40%  { transform: scale(1.015); }
+            100% { transform: scale(1); }
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px 36px;
+        }
+
+        .result-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .result-item .label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #3f627c;
+        }
+
+        .result-item .value {
+            font-size: 26px;
+            font-weight: 800;
+            color: #0b2b40;
+            letter-spacing: -0.3px;
+            margin-top: 2px;
+            word-break: break-all;
+        }
+
+        .result-item .value .currency {
+            font-size: 16px;
+            font-weight: 600;
+            color: #4e7a99;
+            margin-left: 4px;
+        }
+
+        .result-item.total .value {
+            color: #0d4b6b;
+            font-size: 30px;
+        }
+
+        .result-item.total {
+            border-left: 3px solid #1a7a9e;
+            padding-left: 20px;
+        }
+
+        .formula-section {
+            grid-column: 1 / -1;
+            margin-top: 12px;
+            background: #ffffffd0;
+            border-radius: 14px;
+            border: 1px solid #c6dae9;
+            padding: 16px 18px;
+        }
+
+        .formula-password-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .formula-password-row input {
+            flex: 2 1 160px;
+            padding: 8px 14px;
+            border-radius: 10px;
+            border: 1.5px solid #d3dfea;
+            font-size: 14px;
+            font-family: inherit;
+            outline: none;
+            background: #fff;
+            min-width: 120px;
+        }
+
+        .formula-password-row input:focus {
+            border-color: #1a7a9e;
+            box-shadow: 0 0 0 4px rgba(26, 122, 158, 0.10);
+        }
+
+        .formula-password-row .btn {
+            flex: 0 0 auto;
+            padding: 8px 24px;
+            min-width: 100px;
+            font-size: 14px;
+        }
+
+        .formula-display {
+            font-size: 13px;
+            color: #1f4b64;
+            direction: ltr;
+            text-align: left;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-all;
+            padding: 10px 4px;
+            background: #f4f9fe;
+            border-radius: 8px;
+            margin-top: 4px;
+            min-height: 36px;
+        }
+
+        .formula-display .en-hint {
+            direction: rtl;
+            text-align: center;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            color: #3f627c;
+        }
+
+        .formula-display strong {
+            color: #0b2b40;
+            font-weight: 700;
+        }
+
+        .formula-error {
+            color: #b33;
+            font-weight: 600;
+            font-size: 13px;
+            margin-top: 6px;
+            direction: rtl;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+        }
+
+        /* ============ Admin Mileage Table ============ */
+        .admin-mileage-panel {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f4fafe;
+            border-radius: 18px;
+            border: 2px solid #1a7a9e;
+            display: none;
+        }
+
+        .admin-mileage-panel h2 {
+            color: #0b2b40;
+            font-size: 22px;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .admin-mileage-panel .table-wrapper {
+            overflow-x: auto;
+            border-radius: 14px;
+            border: 1px solid #d3dfea;
+            background: #fff;
+        }
+
+        .admin-mileage-panel table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            min-width: 1000px;
+        }
+
+        .admin-mileage-panel table th {
+            background: #1a5a7a;
+            color: #fff;
+            padding: 10px 8px;
+            text-align: center;
+            white-space: nowrap;
+            font-weight: 600;
+            border: 1px solid #1a5a7a;
+        }
+
+        .admin-mileage-panel table td {
+            padding: 8px 6px;
+            text-align: center;
+            border: 1px solid #d3dfea;
+            white-space: nowrap;
+        }
+
+        .admin-mileage-panel table tr:nth-child(even) { background: #f9fcff; }
+        .admin-mileage-panel table tr:hover { background: #e5f0fa; }
+
+        .admin-mileage-panel .summary-row {
+            background: #eaf4fb !important;
+            font-weight: 700;
+        }
+
+        .admin-mileage-panel .summary-row td {
+            border-top: 2px solid #1a7a9e;
+        }
+
+        .admin-mileage-panel .btn-close-panel {
+            margin-top: 16px;
+            padding: 8px 24px;
+            background: #d9534f;
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .admin-mileage-panel .btn-close-panel:hover {
+            background: #c9302c;
+        }
+
+        /* ============ Footer ============ */
+        .footer {
+            margin-top: 32px;
+            padding-top: 18px;
+            border-top: 2px solid #e4edf6;
+            text-align: center;
+            font-size: 14px;
+            color: #3f627c;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .footer a {
+            color: #1a5a7a;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 14px;
+            border-radius: 20px;
+            background: #eaf0f6;
+            transition: 0.2s;
+        }
+
+        .footer a:hover {
+            background: #d5e2ed;
+            transform: scale(1.02);
+        }
+
+        .footer .signature {
+            font-size: 13px;
+            opacity: 0.8;
+        }
+
+        .hidden { display: none !important; }
+
+        .status-badge {
+            background: #f0ad4e;
+            color: #fff;
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .external-links {
+            margin-top: 28px;
+            padding: 18px 20px 20px;
+            background: #f6faff;
+            border-radius: 18px;
+            border: 1px solid #e4edf6;
+            text-align: center;
+        }
+
+        .external-links h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #0b2b40;
+            margin-bottom: 14px;
+        }
+
+        .links-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .link-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: #ffffff;
+            border-radius: 40px;
+            border: 1.5px solid #d3dfea;
+            color: #1a5a7a;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.2s;
+            font-size: 14px;
+        }
+
+        .link-item:hover {
+            background: #e5f0fa;
+            border-color: #1a7a9e;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(26, 122, 158, 0.15);
+        }
+
+        .link-item span { font-size: 20px; }
+
+        @media (max-width: 640px) {
+            .container { padding: 20px 16px 28px; }
+            .header { flex-direction: column; align-items: flex-start; }
+            .header-left { width: 100%; }
+            .login-section .login-row { flex-direction: column; align-items: stretch; }
+            .login-section .field-group { flex: 1 1 100%; min-width: unset; }
+            .search-code-row { flex-direction: column; align-items: stretch; }
+            .search-code-row .field-group { flex: 1 1 100%; min-width: unset; }
+            .search-code-row .btn { width: 100%; }
+            .contact-section .contact-row { flex-direction: column; align-items: stretch; }
+            .contact-section .field-group { flex: 1 1 100%; min-width: unset; }
+            .contact-section .btn { width: 100%; }
+            .inputs-section { grid-template-columns: 1fr 1fr; gap: 12px; padding: 16px 12px; }
+            .result-grid { grid-template-columns: 1fr; gap: 14px; }
+            .result-item.total {
+                border-left: none;
+                border-top: 2px solid #1a7a9e;
+                padding-left: 0;
+                padding-top: 14px;
+            }
+            .employee-info { grid-template-columns: 1fr 1fr; gap: 8px 12px; padding: 12px 14px; }
+            .btn { padding: 10px 20px; font-size: 14px; min-width: 100px; }
+            .actions { flex-direction: column; }
+            .formula-password-row { flex-direction: column; align-items: stretch; }
+            .formula-password-row input { flex: 1 1 100%; }
+            .formula-password-row .btn { width: 100%; }
+            .formula-display { font-size: 12px; padding: 8px 10px; }
+            .result-item .value { font-size: 20px; }
+            .result-item.total .value { font-size: 24px; }
+            .admin-selector .field-group { max-width: 100%; }
+            .links-row { flex-direction: column; align-items: stretch; }
+            .link-item { justify-content: center; }
+            .admin-mileage-panel table { font-size: 11px; min-width: 700px; }
+            .admin-mileage-panel table th,
+            .admin-mileage-panel table td { padding: 5px 4px; }
+        }
+
+        @media (max-width: 420px) {
+            .inputs-section { grid-template-columns: 1fr; }
+            .employee-info { grid-template-columns: 1fr; }
+            .admin-mileage-panel table { font-size: 10px; min-width: 600px; }
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #eef3f7; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #b8cfdf; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #98b6cc; }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="app">
+
+        <!-- ============ Header ============ -->
+        <div class="header">
+            <div class="header-left">
+                <img src="https://www.alborzniroo.ir/Content/media/image/2023/01/343_orig.png"
+                     alt="البرز نیرو"
+                     class="header-logo"
+                     onerror="this.style.display='none'" />
+                <div class="header-text">
+                    <div class="header-main-title">سامانه کیلومتراژ</div>
+                    <div class="header-sub-title">شرکت البرز نیرو</div>
+                </div>
+            </div>
+            <div class="company-badge">لکوموتیورانان</div>
+        </div>
+
+        <!-- ============ Login Section ============ -->
+        <div class="login-section" id="loginSection">
+            <!-- ورود کارمند -->
+            <div class="login-row" id="employeeLoginRow">
+                <div class="field-group">
+                    <label for="loginSelect">👤 انتخاب نام</label>
+                    <select id="loginSelect"></select>
+                </div>
+                <div class="field-group">
+                    <label for="loginPassword">🔑 رمز ورود (کد انحصاری)</label>
+                    <input type="password" id="loginPassword" placeholder="کد انحصاری خود را وارد کنید" />
+                </div>
+                <button class="btn btn-primary" id="loginBtn">ورود</button>
+                <div class="login-error" id="loginError">❌ نام یا رمز اشتباه است.</div>
+                <div class="login-hint">
+                    🔹 کارمندانی که کد انحصاری ندارند، رمز پیش‌فرض: <strong>1234</strong>
+                </div>
+            </div>
+
+            <!-- جستجوی کد انحصاری -->
+            <div class="search-code-row">
+                <div class="field-group">
+                    <label for="searchCodeInput">🔎 جستجوی کد انحصاری</label>
+                    <input type="text" id="searchCodeInput" placeholder="کد را وارد کنید..." />
+                </div>
+                <button class="btn btn-success" id="searchCodeBtn">جستجو</button>
+                <div class="search-result-msg" id="searchResultMsg"></div>
+            </div>
+
+            <!-- بخش تماس کارکنان -->
+            <div class="contact-section" id="contactSection">
+                <div class="contact-title">📞 تماس کارکنان</div>
+                <div class="contact-row">
+                    <div class="field-group">
+                        <label for="contactSearch">🔎 نام خانوادگی</label>
+                        <input type="text" id="contactSearch" placeholder="نام خانوادگی را وارد کنید..." />
+                    </div>
+                    <button class="btn btn-success" id="contactSearchBtn">جستجو</button>
+                </div>
+                <div class="contact-result" id="contactResult">
+                    <div class="no-result">👤 برای جستجو، نام خانوادگی را وارد کنید.</div>
+                </div>
+            </div>
+
+            <!-- دکمه نمایش ورود مدیر -->
+            <div class="admin-toggle">
+                <a id="adminToggleLink">🔐 ورود مدیر سایت</a>
+            </div>
+
+            <!-- فرم ورود مدیر (مخفی) -->
+            <div class="admin-login-box" id="adminLoginBox">
+                <div class="login-row">
+                    <div class="field-group">
+                        <label for="adminUser">👤 نام کاربری</label>
+                        <input type="text" id="adminUser" placeholder="persiava" />
+                    </div>
+                    <div class="field-group">
+                        <label for="adminPass">🔑 رمز مدیر</label>
+                        <input type="password" id="adminPass" placeholder="رمز مدیر" />
+                    </div>
+                    <button class="btn btn-warning" id="adminLoginBtn">ورود مدیر</button>
+                    <button class="btn btn-secondary" id="adminLoginCancel">انصراف</button>
+                </div>
+                <div class="login-error" id="adminLoginError" style="display:none;">❌ نام کاربری یا رمز اشتباه است.</div>
+            </div>
+        </div>
+
+        <!-- ============ Main content (hidden until login) ============ -->
+        <div id="mainContent" class="hidden">
+
+            <!-- انتخاب کارمند برای مدیر -->
+            <div class="admin-selector" id="adminSelector">
+                <div class="field-group">
+                    <label for="adminEmpSelect">👤 انتخاب کارمند (مدیر)</label>
+                    <select id="adminEmpSelect"></select>
+                </div>
+            </div>
+
+            <!-- اطلاعات کارمند -->
+            <div class="employee-info" id="employeeInfo">
+                <div class="info-item">
+                    <span class="label">نام</span>
+                    <span class="value" id="dispName">—</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">نام خانوادگی</span>
+                    <span class="value" id="dispFamily">—</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">نام پدر</span>
+                    <span class="value" id="dispFather">—</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">کد ملی</span>
+                    <span class="value" id="dispNationalId">—</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">ناحیه</span>
+                    <span class="value" id="dispRegion">—</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">پایه</span>
+                    <span class="value base-badge" id="dispBase">—</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">کد انحصاری</span>
+                    <span class="value" id="dispCode">—</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">کد پرسنلی</span>
+                    <span class="value" id="dispPersonnelCode">—</span>
+                </div>
+            </div>
+
+            <!-- ورودی‌ها -->
+            <div class="inputs-section">
+                <div class="field-group">
+                    <label>سیر واقعی مسافری</label>
+                    <input type="number" id="inputG" placeholder="مثلاً 1880" step="0.01" value="0" />
+                </div>
+                <div class="field-group">
+                    <label>سیر واقعی باری</label>
+                    <input type="number" id="inputH" placeholder="مثلاً 1270" step="0.01" value="0" />
+                </div>
+                <div class="field-group">
+                    <label>جمع کل ساعت کاری</label>
+                    <input type="number" id="inputI" placeholder="مثلاً 214" step="0.01" value="176" />
+                </div>
+                <div class="field-group">
+                    <label>جمع ساعت مانور</label>
+                    <input type="number" id="inputJ" placeholder="مثلاً 84" step="0.01" value="0" />
+                </div>
+                <div class="field-group">
+                    <label>همکاری (ریال)</label>
+                    <input type="number" id="inputL" placeholder="مثلاً 0" step="0.01" value="0" />
+                </div>
+                <div class="field-group">
+                    <label>تعداد سرویس باری</label>
+                    <input type="number" id="inputServis" placeholder="مثلاً 0" step="1" value="0" />
+                </div>
+            </div>
+
+            <!-- دکمه‌های عملیات -->
+            <div class="actions">
+                <button class="btn btn-primary" id="calcBtn">📊 محاسبه کیلومتراژ</button>
+                <button class="btn btn-secondary" id="resetBtn">↺ تنظیم مجدد</button>
+                <button class="btn btn-danger" id="logoutBtn">🚪 خروج</button>
+                <button class="btn btn-warning hidden" id="adminLogoutBtn">🔙 خروج مدیر</button>
+            </div>
+
+            <!-- نتایج -->
+            <div class="result-box" id="resultBox">
+                <div class="result-grid">
+                    <div class="result-item">
+                        <span class="label">💰 مبلغ کیلومتراژ (فرمول اصلی)</span>
+                        <span class="value" id="resultK">—</span>
+                    </div>
+                    <div class="result-item total">
+                        <span class="label">🧾 جمع کل (فرمول اصلی)</span>
+                        <span class="value" id="resultTotal">—</span>
+                    </div>
+
+                    <!-- فرمول اصلی با رمز -->
+                    <div class="formula-section">
+                        <div class="formula-password-row">
+                            <input type="password" id="formulaPassword" placeholder="رمز فرمول را وارد کنید" />
+                            <button class="btn btn-secondary" id="showFormulaBtn">🔓 مشاهده فرمول</button>
+                        </div>
+                        <div class="formula-display" id="formulaDisplay">
+                            <span class="en-hint">🔐 برای مشاهده فرمول، رمز را وارد کرده و کلیک کنید.</span>
+                        </div>
+                        <div id="formulaError" class="formula-error" style="display:none;">❌ رمز اشتباه است. دوباره تلاش کنید.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- پنل مدیریت: جدول کیلومتراژ کارکنان -->
+            <div class="admin-mileage-panel" id="adminMileagePanel">
+                <h2>📊 گزارش کیلومتراژ کلیه کارکنان (خرداد ۱۴۰۵)</h2>
+                <div class="table-wrapper" id="mileageTableWrapper"></div>
+                <button class="btn-close-panel" id="closeMileagePanel">بستن جدول</button>
+            </div>
+        </div>
+
+        <!-- ============ Footer ============ -->
+        <div class="footer">
+            <div>
+                <a href="https://t.me/Persiava" target="_blank" rel="noopener noreferrer">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+                    </svg>
+                    @Persiava
+                </a>
+            </div>
+            <div class="signature">طراحی و توسعه · سامانه کیلومتراژ لکوموتیورانان</div>
+        </div>
+
+        <!-- لینک‌های سامانه‌های مرتبط -->
+        <div class="external-links">
+            <h3>🔗 دسترسی سریع به سامانه‌ها</h3>
+            <div class="links-row">
+                <a href="https://account.iraninsurance.ir/users/login/referrer/73736f2f6f6964632f63616c6c6261636b2f63616e63656c2f312e68746d6c.html"
+                   target="_blank" rel="noopener noreferrer" class="link-item">
+                    <span>🏥</span> بیمه تکمیلی ایران
+                </a>
+                <a href="http://87.107.175.174:8080"
+                   target="_blank" rel="noopener noreferrer" class="link-item">
+                    <span>📊</span> سامانه گراف
+                </a>
+                <a href="http://46.100.50.52:3080"
+                   target="_blank" rel="noopener noreferrer" class="link-item">
+                    <span>👥</span> امور کارکنان البرز نیرو
+                </a>
+                <a href="https://account.tamin.ir/auth/login"
+                   target="_blank" rel="noopener noreferrer" class="link-item">
+                    <span>🛡️</span> تامین اجتماعی
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // --------------------------------------------------------------
+        //  (Right-click restriction removed — full access enabled)
+        // --------------------------------------------------------------
+
+        // --------------------------------------------------------------
+        //  Admin credentials (change here if needed)
+        // --------------------------------------------------------------
+        const ADMIN_USER = 'persiava';
+        const ADMIN_PASS = 'persiava';
+
+        // --------------------------------------------------------------
+        //  Formulas & Employee Data
+        // --------------------------------------------------------------
+        const formulaMap = {
+            "17118": "(G*10250*1*1.19)+(H*19037*2.46*1.4)+877699*(I-176)+(877699*0.18*4*J)",
+            "17133": "(G*10250*1*1)+(H*19037*2.46*1.19)+877699*(I-176)+(877699*0.18*4*J)",
+            "17154": "(G*10250*1*1.5)+(H*19037*2.25*1.5)+877699*(I-176)+(877699*0.18*4*J)",
+            "17059": "(G*10250*1*1.19)+(H*19037*2.06*1.25)+877699*(I-176)+(877699*0.18*4*J)",
+            "17144": "(G*9108*1*0.86)+(H*16916*2.46*0.86)+719707*(I-176)+(719707*0.18*3*J)",
+            "17147": "(G*9108*1*0.86)+(H*16916*2.46*0.86)+719707*(I-176)+(719707*0.18*3*J)",
+            "17153": "(G*10250*1*1)+(H*19037*2.46*1.19)+877699*(I-176)+(877699*0.18*4*J)",
+            "17087": "(G*10250*1*1.19)+(H*19037*2.46*1.4)+877699*(I-176)+(877699*0.18*4*J)",
+            "17104": "(G*10250*1*1.19)+(H*19037*3*1.4)+877699*(I-176)+(877699*0.18*4*J)",
+            "17058": "(G*10250*1*1.19)+(H*19037*3*1.4)+877699*(I-176)+(877699*0.18*4*J)",
+            "17096": "(G*10250*1*1.19)+(H*19037*2.06*1.25)+877699*(I-176)+(877699*0.18*4*J)",
+            "17081": "(G*10250*1*1)+(H*19037*2.46*1.19)+877699*(I-176)+(877699*0.18*4*J)",
+            "17084": "(G*10250*1*1.19)+(H*19037*2.25*1.25)+877699*(I-176)+(877699*0.18*4*J)",
+            "17091": "(G*10250*1*1.19)+(H*19037*2.46*1.4)+877699*(I-176)+(877699*0.18*4*J)",
+            "17064": "(G*10250*1*1.19)+(H*19037*2.06*1.25)+877699*(I-176)+(877699*0.18*4*J)",
+            "17060": "(G*10250*1*1.19)+(H*19037*2.06*1.4)+877699*(I-176)+(877699*0.18*4*J)",
+            "17061": "(G*10250*1*1.19)+(H*19037*2.06*1.4)+877699*(I-176)+(877699*0.18*4*J)",
+            "17065": "(G*10250*1*1.19)+(H*19037*2.06*1.4)+877699*(I-176)+(877699*0.18*4*J)",
+            "17066": "(G*10250*1*1.19)+(H*19037*2.06*1.25)+877699*(I-176)+(877699*0.18*4*J)",
+            "17067": "(G*10250*1*1.19)+(H*19037*2.25*1.4)+877699*(I-176)+(877699*0.18*4*J)",
+            "17068": "(G*10250*1*1.19)+(H*19037*2.06*1.4)+877699*(I-176)+(877699*0.18*4*J)",
+            "17114": "(G*10250*1*1.19)+(H*19037*2.06*1.4)+877699*(I-176)+(877699*0.18*4*J)",
+            "17073": "(G*10250*1*1)+(H*19037*2.46*1.19)+877699*(I-176)+(877699*0.18*4*J)",
+            "17074": "(G*10250*1*1.19)+(H*19037*2.46*1.4)+877699*(I-176)+(877699*0.18*4*J)",
+            "17075": "(G*10250*1*1.19)+(H*19037*2.46*1.25)+877699*(I-176)+(877699*0.18*4*J)",
+            "17076": "(G*10250*1*1)+(H*19037*2.46*1.19)+877699*(I-176)+(877699*0.18*4*J)",
+            "17077": "(G*10250*1*1.19)+(H*19037*2.46*1.4)+877699*(I-176)+(877699*0.18*4*J)",
+            "17078": "(G*10250*1*1.19)+(H*19037*2.46*1.25)+877699*(I-176)+(877699*0.18*4*J)",
+            "17080": "(G*10250*1*1)+(H*19037*2.46*1.19)+877699*(I-176)+(877699*0.18*4*J)",
+            "17083": "(G*10250*1*1)+(H*19037*2.46*1.19)+877699*(I-176)+(877699*0.18*4*J)",
+            "17088": "(G*10250*1*1.19)+(H*19037*3*1.25)+877699*(I-176)+(877699*0.18*4*J)",
+            "17090": "(G*10250*1*1.19)+(H*19037*2.46*1.4)+877699*(I-176)+(877699*0.18*4*J)",
+            "17092": "(G*10250*1*1.19)+(H*19037*2.46*1.4)+877699*(I-176)+(877699*0.18*4*J)",
+            "17097": "(G*10250*1*1.19)+(H*19037*2.46*1.4)+877699*(I-176)+(877699*0.18*4*J)",
+            "17098": "(G*10250*1*1.19)+(H*19037*2.46*1.4)+877699*(I-176)+(877699*0.18*4*J)",
+            "17102": "(G*10250*1*1.19)+(H*19037*2.06*1.25)+877699*(I-176)+(877699*0.18*4*J)",
+            "17099": "(G*10250*1*1.19)+(H*19037*2.06*1.4)+877699*(I-176)+(877699*0.18*4*J)",
+            "17100": "(G*10250*1*1)+(H*19037*2.06*1.19)+877699*(I-176)+(877699*0.18*4*J)",
+            "17103": "(G*10250*1*1)+(H*19037*2.06*1.19)+877699*(I-176)+(877699*0.18*4*J)",
+            "17108": "(G*10250*1*1)+(H*19037*2.46*1.19)+877699*(I-176)+(877699*0.18*4*J)",
+            "17109": "(G*10250*1*1.19)+(H*19037*2.46*1.25)+877699*(I-176)+(877699*0.18*4*J)",
+            "17112": "(G*10250*1*1)+(H*19037*2.06*1.19)+877699*(I-176)+(877699*0.18*4*J)",
+            "17113": "(G*10250*1*1.19)+(H*19037*2.06*1.4)+877699*(I-176)+(877699*0.18*4*J)",
+            "17071": "(G*10250*1*1.19)+(H*19037*2.06*1.4)+877699*(I-176)+(877699*0.18*4*J)",
+            "17125": "(G*10250*1*1)+(H*19037*2.46*1.19)+877699*(I-176)+(877699*0.18*4*J)",
+            "17116": "(G*10250*1*1.19)+(H*19037*2.46*1.4)+877699*(I-176)+(877699*0.18*4*J)",
+            "17124": "(G*10250*1*1)+(H*19037*2.46*1.19)+877699*(I-176)+(877699*0.18*4*J)",
+            "17115": "(G*10250*1*1)+(H*19037*2.46*1.19)+877699*(I-176)+(877699*0.18*4*J)",
+            "17121": "(G*10250*1*1.19)+(H*19037*2.46*1.25)+877699*(I-176)+(877699*0.18*4*J)",
+            "17117": "(G*10250*1*1.19)+(H*19037*2.46*1.4)+877699*(I-176)+(877699*0.18*4*J)",
+            "17089": "(G*10250*1*1)+(H*19037*2.06*1.19)+877699*(I-176)+(877699*0.18*4*J)",
+            "17123": "(G*10250*1*1)+(H*19037*2.06*1.19)+877699*(I-176)+(877699*0.18*4*J)",
+            "17119": "(G*10250*1*1.19)+(H*19037*2.06*1.25)+877699*(I-176)+(877699*0.18*4*J)",
+            "17126": "(G*10250*1*1.19)+(H*19037*2.06*1.25)+877699*(I-176)+(877699*0.18*4*J)",
+            "17127": "(G*10250*1*1)+(H*19037*2.46*1.19)+877699*(I-176)+(877699*0.18*4*J)",
+            "17128": "(G*9108*1*0.86)+(H*16916*2.06*0.86)+719707*(I-176)+(719707*0.18*3*J)",
+            "17129": "(G*9108*1*0.86)+(H*16916*2.46*0.86)+719707*(I-176)+(719707*0.18*3*J)",
+            "17130": "(G*10250*1*1)+(H*19037*2.46*1.19)+877699*(I-176)+(877699*0.18*4*J)",
+            "17131": "(G*10250*1*1)+(H*19037*2.46*1.19)+877699*(I-176)+(877699*0.18*4*J)",
+            "17132": "(G*9108*1*0.86)+(H*16916*2.46*0.86)+719707*(I-176)+(719707*0.18*3*J)",
+            "17135": "(G*10250*1*1)+(H*19037*2.46*1.19)+877699*(I-176)+(877699*0.18*4*J)",
+            "17136": "(G*9108*1*0.86)+(H*16916*2.46*0.86)+719707*(I-176)+(719707*0.18*3*J)",
+            "17139": "(G*10250*1*1.19)+(H*19037*3*1.25)+877699*(I-176)+(877699*0.18*4*J)",
+            "17140": "(G*10250*1*1)+(H*19037*2.46*1.19)+877699*(I-176)+(877699*0.18*4*J)",
+            "17146": "(G*10250*1*1)+(H*19037*2.46*1.19)+877699*(I-176)+(877699*0.18*4*J)",
+            "17148": "(G*9108*1*0.86)+(H*16916*2.46*0.86)+719707*(I-176)+(719707*0.18*3*J)",
+            "17149": "(G*10250*1*1)+(H*19037*2.46*1.19)+877699*(I-176)+(877699*0.18*4*J)",
+            "17151": "(G*10250*1*1)+(H*19037*2.06*1.19)+877699*(I-176)+(877699*0.18*4*J)",
+            "17142": "(G*10250*1*1)+(H*19037*2.06*1.19)+877699*(I-176)+(877699*0.18*4*J)",
+            "17152": "(G*10250*1*1)+(H*19037*2.46*1.19)+877699*(I-176)+(877699*0.18*4*J)",
+            "17141": "(G*10250*1*1)+(H*19037*2.06*1.19)+877699*(I-176)+(877699*0.18*4*J)",
+            "17072": "(G*10250*1*1.19)+(H*19037*2.06*1.4)+877699*(I-176)+(877699*0.18*4*J)",
+            "17093": "(G*10250*1*1.19)+(H*19037*2.46*1.4)+877699*(I-176)+(877699*0.18*4*J)",
+            "17161": "(G*10250*1*1.19)+(H*19037*2.06*1.25)+877699*(I-176)+(877699*0.18*4*J)",
+            "17069": "(G*10250*1*1.19)+(H*19037*2.06*1.4)+877699*(I-176)+(877699*0.18*4*J)",
+            "17070": "(G*10250*1*1)+(H*19037*2.25*1.19)+877699*(I-176)+(877699*0.18*4*J)",
+            "17079": "(G*10250*1*1.19)+(H*19037*2.46*1.4)+877699*(I-176)+(877699*0.18*4*J)",
+            "17094": "(G*10250*1*1.19)+(H*19037*2.46*1.4)+877699*(I-176)+(877699*0.18*4*J)",
+            "17101": "(G*10250*1*1.19)+(H*19037*2.06*1.25)+877699*(I-176)+(877699*0.18*4*J)",
+            "17145": "(G*10250*1*1)+(H*19037*2.06*1.19)+877699*(I-176)+(877699*0.18*4*J)",
+            "17045": "(G*9108*1*0.86)+(H*16916*2.46*0.86)+719707*(I-176)+(719707*0.18*3*J)",
+            "17043": "(G*9108*1*0.86)+(H*16916*2.46*0.86)+719707*(I-176)+(719707*0.18*3*J)"
+        };
+
+        function getDefaultFormula(region, base) {
+            const key = `${region}|${base}`;
+            const defaults = {
+                "اراک|1": "(G*10250*1*1.19)+(H*19037*2.25*1.4)+877699*(I-176)+(877699*0.18*4*J)",
+                "اراک|2": "(G*10250*1*1)+(H*19037*2.25*1.19)+877699*(I-176)+(877699*0.18*4*J)",
+                "اصفهان|1": "(G*10250*1*1.19)+(H*19037*2.06*1.25)+877699*(I-176)+(877699*0.18*4*J)",
+                "اصفهان|2": "(G*10250*1*1)+(H*19037*2.06*1.19)+877699*(I-176)+(877699*0.18*4*J)",
+                "اصفهان|3": "(G*9108*1*0.86)+(H*16916*2.06*0.86)+719707*(I-176)+(719707*0.18*3*J)",
+                "تهران|1": "(G*10250*1*1.5)+(H*19037*2.25*1.5)+877699*(I-176)+(877699*0.18*4*J)",
+                "قم|1": "(G*10250*1*1.19)+(H*19037*2.25*1.25)+877699*(I-176)+(877699*0.18*4*J)",
+                "لرستان|1": "(G*10250*1*1.19)+(H*19037*3*1.4)+877699*(I-176)+(877699*0.18*4*J)",
+                "لرستان|2": "(G*10250*1*1)+(H*19037*3*1.19)+877699*(I-176)+(877699*0.18*4*J)",
+                "یزد|1": "(G*10250*1*1.19)+(H*19037*2.46*1.4)+877699*(I-176)+(877699*0.18*4*J)",
+                "یزد|2": "(G*10250*1*1)+(H*19037*2.46*1.19)+877699*(I-176)+(877699*0.18*4*J)",
+                "یزد|3": "(G*9108*1*0.86)+(H*16916*2.46*0.86)+719707*(I-176)+(719707*0.18*3*J)",
+                "یزد|کارورز": "(G*9108*1*0.86)+(H*16916*2.46*0.86)+719707*(I-176)+(719707*0.18*3*J)"
+            };
+            return defaults[key] || defaults["یزد|1"];
+        }
+
+        const personnelList = [
+            { name: "عليرضا", family: "کاکايي", code: "17067" },
+            { name: "غلامرضا", family: "نجفي", code: "17070" },
+            { name: "محمد", family: "احمدی", code: "17123" },
+            { name: "مجید", family: "اسماعیلی", code: "17112" },
+            { name: "علیرضا", family: "افشاری", code: "17119" },
+            { name: "رسول", family: "توکلي افجدي", code: "17059" },
+            { name: "ایمان", family: "حیدری وینچه", code: "17089" },
+            { name: "مصطفي", family: "حيدري سور شجاني", code: "17060" },
+            { name: "احسان", family: "خادمی", code: "17100" },
+            { name: "عليرضا", family: "خيري حبيب آبادي", code: "17061" },
+            { name: "سجاد", family: "درخشانی", code: "17071" },
+            { name: "مقداد", family: "ربیعی", code: "17103" },
+            { name: "امید", family: "سلطانی وشاره", code: "17126" },
+            { name: "هادي", family: "صفوي", code: "17064" },
+            { name: "اسماعيل", family: "عرب بافراني", code: "17072" },
+            { name: "علیرضا", family: "عربلو", code: "17099" },
+            { name: "سيد حسن", family: "عطايي", code: "17065" },
+            { name: "رضا", family: "عطايي پروانه", code: "17161" },
+            { name: "محسن", family: "فاضليان", code: "17066" },
+            { name: "مجید", family: "فخار", code: "17102" },
+            { name: "عماد", family: "فرجام", code: "17101" },
+            { name: "مظفر", family: "قاسمی نژادافشار", code: "17113" },
+            { name: "محمدحسین", family: "کریمی", code: "17096" },
+            { name: "سياوش", family: "مال اسد", code: "17088" },
+            { name: "مهرداد", family: "محمدزماني", code: "17068" },
+            { name: "مجتبي", family: "محمدي", code: "17069" },
+            { name: "سيد عبدالصمد", family: "موسوي", code: "17114" },
+            { name: "امید", family: "کدخدایی", code: "17128" },
+            { name: "علی", family: "یاراحمدی", code: "17139" },
+            { name: "علیرضا", family: "حسنی سجزی", code: "17141" },
+            { name: "مازیار", family: "مالکی رستم آبادی", code: "17142" },
+            { name: "محمد", family: "براتی", code: "17145" },
+            { name: "میثم", family: "رمضانی", code: "17151" },
+            { name: "جواد", family: "امیرمحمدی", code: "17154" },
+            { name: "حامد", family: "زارعي", code: "17084" },
+            { name: "هادي", family: "ابراهيميان", code: "17058" },
+            { name: "سجاد", family: "داودزاده", code: "17104" },
+            { name: "محمدرضا", family: "اسدي ميمونه", code: "17073" },
+            { name: "مجتبی", family: "بهجت", code: "17118" },
+            { name: "عليرضا", family: "تقي زاده", code: "17074" },
+            { name: "حسين", family: "توکلي بنيزي", code: "17075" },
+            { name: "حسن", family: "تیموری", code: "17108" },
+            { name: "حسن", family: "حوله بافي", code: "17076" },
+            { name: "عباس", family: "خرسند", code: "17077" },
+            { name: "سيد محمدرضا", family: "دهقان نيري", code: "17079" },
+            { name: "عليرضا", family: "دهقان نيري", code: "17078" },
+            { name: "محمد", family: "دهقان نيري", code: "17097" },
+            { name: "محسن", family: "دهقاني فيروز آبادي", code: "17080" },
+            { name: "محمدحسین", family: "ذاکری", code: "17115" },
+            { name: "سیدعباس", family: "رضوی", code: "17117" },
+            { name: "امير حسين", family: "رنجبر بافقي", code: "17081" },
+            { name: "حسين", family: "زارع مهرجردي", code: "17083" },
+            { name: "سعيد", family: "طالعي بافقي", code: "17087" },
+            { name: "محسن", family: "علیزاده", code: "17116" },
+            { name: "مهدی", family: "فاتحی", code: "17124" },
+            { name: "محمد حسین", family: "فتاحی", code: "17121" },
+            { name: "مهدی", family: "قوام آبادی", code: "17109" },
+            { name: "امین", family: "کاوه", code: "17130" },
+            { name: "محمد", family: "محمدی", code: "17125" },
+            { name: "محمد رضا", family: "محمدي پور", code: "17098" },
+            { name: "امير", family: "منتظري هدش", code: "17094" },
+            { name: "محمد مهدي", family: "مير شمسي", code: "17090" },
+            { name: "سيد محمد", family: "مير علمي جزستاني", code: "17091" },
+            { name: "اسماعيل", family: "نوروزي پامساري", code: "17092" },
+            { name: "رسول", family: "هادي", code: "17093" },
+            { name: "احسان", family: "ابوطالبی", code: "17127" },
+            { name: "امید", family: "اسماعیلی شمس آباد", code: "17129" },
+            { name: "امین", family: "کریمی", code: "17130" },
+            { name: "بهنام", family: "خالق دادی", code: "17131" },
+            { name: "حجت", family: "عسگری خالق آبادی", code: "17132" },
+            { name: "حمزه", family: "فرخی", code: "17133" },
+            { name: "سجاد", family: "بخشی جوزم", code: "17135" },
+            { name: "سید بشیر", family: "حسن زاده", code: "17136" },
+            { name: "علی", family: "جعفری ندوشن", code: "17140" },
+            { name: "محمد", family: "دهقان سفید کوه", code: "17144" },
+            { name: "محمد جواد", family: "رحیمیان", code: "17146" },
+            { name: "محمد جواد", family: "ابراهیمی فرد", code: "17147" },
+            { name: "محمد عارف", family: "دشتی", code: "17148" },
+            { name: "محمد مهدی", family: "مردانی", code: "17149" },
+            { name: "میثم", family: "سالاری", code: "17152" },
+            { name: "وحید", family: "خانی مزرعه عسگری", code: "17153" },
+            { name: "سید محمد امین", family: "حسینی", code: "17043" },
+            { name: "سید علیرضا", family: "حسینی", code: "17045" }
+        ];
+
+        const employeesRaw = [
+            { name: "عليرضا", family: "کاکايي", father: "رحمت اله", code: "22024937", base: "1", nationalId: "534765300", region: "اراک" },
+            { name: "غلامرضا", family: "نجفي", father: "جعفر", code: "22024982", base: "2", nationalId: "3920035739", region: "اراک" },
+            { name: "محمد", family: "احمدی", father: "جمشید", code: "22142111", base: "2", nationalId: "5419954893", region: "اصفهان" },
+            { name: "مجید", family: "اسماعیلی", father: "علی اصغر", code: "22116421", base: "1", nationalId: "5129963441", region: "اصفهان" },
+            { name: "علیرضا", family: "افشاری", father: "غلامرضا", code: "22141162", base: "2", nationalId: "1199918806", region: "اصفهان" },
+            { name: "رسول", family: "توکلي افجدي", father: "احمد", code: "22024818", base: "1", nationalId: "1110865589", region: "اصفهان" },
+            { name: "ایمان", family: "حیدری وینچه", father: "امید علی", code: "22256934", base: "2", nationalId: "5419981033", region: "اصفهان" },
+            { name: "مصطفي", family: "حيدري سور شجاني", father: "راه خدا", code: "22024825", base: "1", nationalId: "4623478939", region: "اصفهان" },
+            { name: "احسان", family: "خادمی", father: "شیخعلی", code: "22116414", base: "2", nationalId: "4849897401", region: "اصفهان" },
+            { name: "عليرضا", family: "خيري حبيب آبادي", father: "پرویز", code: "22024832", base: "1", nationalId: "1288421036", region: "اصفهان" },
+            { name: "سجاد", family: "درخشانی", father: "مجتبی", code: "22141205", base: "1", nationalId: "1200020014", region: "اصفهان" },
+            { name: "مقداد", family: "ربیعی", father: "اصغر", code: "22116349", base: "2", nationalId: "1199882003", region: "اصفهان" },
+            { name: "امید", family: "سلطانی وشاره", father: "علیرضا", code: "ندارد", base: "2", nationalId: "1292158311", region: "اصفهان" },
+            { name: "هادي", family: "صفوي", father: "محمد", code: "22024887", base: "1", nationalId: "1292474777", region: "اصفهان" },
+            { name: "اسماعيل", family: "عرب بافراني", father: "حسن", code: "11980000", base: "1", nationalId: "1249509831", region: "اصفهان" },
+            { name: "علیرضا", family: "عربلو", father: "همت علی", code: "22116407", base: "2", nationalId: "4269936347", region: "اصفهان" },
+            { name: "سيد حسن", family: "عطايي", father: "سید شجاع", code: "22024894", base: "1", nationalId: "1292499982", region: "اصفهان" },
+            { name: "رضا", family: "عطايي پروانه", father: "مصطفی", code: "22024906", base: "1", nationalId: "1287405436", region: "اصفهان" },
+            { name: "محسن", family: "فاضليان", father: "محمد", code: "22024920", base: "1", nationalId: "4650666651", region: "اصفهان" },
+            { name: "مجید", family: "فخار", father: "محمدحسن", code: "22116356", base: "1", nationalId: "1199887684", region: "اصفهان" },
+            { name: "عماد", family: "فرجام", father: "مظفر", code: "22116363", base: "1", nationalId: "1199888702", region: "اصفهان" },
+            { name: "مظفر", family: "قاسمی نژادافشار", father: "اسماعیل", code: "22025604", base: "1", nationalId: "3179944374", region: "اصفهان" },
+            { name: "محمدحسین", family: "کریمی", father: "عزیز", code: "22025297", base: "1", nationalId: "2392099308", region: "اصفهان" },
+            { name: "سياوش", family: "مال اسد", father: "مرتضی", code: "22025192", base: "1", nationalId: "1757584821", region: "اصفهان" },
+            { name: "مهرداد", family: "محمدزماني", father: "قدرت اله", code: "22024951", base: "1", nationalId: "1199883069", region: "اصفهان" },
+            { name: "مجتبي", family: "محمدي", father: "حسین", code: "22024968", base: "1", nationalId: "1291995641", region: "اصفهان" },
+            { name: "سيد عبدالصمد", family: "موسوي", father: "عبدالکریم", code: "22024975", base: "1", nationalId: "2392203504", region: "اصفهان" },
+            { name: "امید", family: "کدخدایی", father: "محمود", code: "1160182647", base: "3", nationalId: "1160182647", region: "اصفهان" },
+            { name: "علی", family: "یاراحمدی", father: "علی محمد", code: "4210243078", base: "2", nationalId: "4210243078", region: "اصفهان" },
+            { name: "علیرضا", family: "حسنی سجزی", father: "حسن", code: "5650006652", base: "2", nationalId: "5650006652", region: "اصفهان" },
+            { name: "مازیار", family: "مالکی رستم آبادی", father: "احمد", code: "1270435191", base: "2", nationalId: "1270435191", region: "اصفهان" },
+            { name: "محمد", family: "براتی", father: "ناصر قلی", code: "1931041466", base: "2", nationalId: "1931041466", region: "اصفهان" },
+            { name: "میثم", family: "رمضانی", father: "یداله", code: "1160044473", base: "2", nationalId: "1160044473", region: "اصفهان" },
+            { name: "جواد", family: "امیرمحمدی", father: "سلطانعلی", code: "22024799", base: "1", nationalId: "493476946", region: "تهران" },
+            { name: "حامد", family: "زارعي", father: "سید جعفر", code: "22025147", base: "1", nationalId: "4073205161", region: "قم" },
+            { name: "هادي", family: "ابراهيميان", father: "علی", code: "22024775", base: "1", nationalId: "5929984972", region: "لرستان" },
+            { name: "سجاد", family: "داودزاده", father: "علیرضا", code: "22116445", base: "1", nationalId: "5929950857", region: "لرستان" },
+            { name: "محمدرضا", family: "اسدي ميمونه", father: "محمود", code: "22025010", base: "2", nationalId: "4433482862", region: "یزد" },
+            { name: "مجتبی", family: "بهجت", father: "علی اصغر", code: "22158107", base: "1", nationalId: "4432516755", region: "یزد" },
+            { name: "عليرضا", family: "تقي زاده", father: "محمدحسین", code: "22025041", base: "1", nationalId: "4420161337", region: "یزد" },
+            { name: "حسين", family: "توکلي بنيزي", father: "قاسم", code: "22007006", base: "1", nationalId: "4479949951", region: "یزد" },
+            { name: "حسن", family: "تیموری", father: "ماشا...", code: "22029389", base: "2", nationalId: "3080020987", region: "یزد" },
+            { name: "حسن", family: "حوله بافي", father: "نجفعلی", code: "22025065", base: "2", nationalId: "4449924843", region: "یزد" },
+            { name: "عباس", family: "خرسند", father: "قدرت اله", code: "22025072", base: "1", nationalId: "4433586811", region: "یزد" },
+            { name: "سيد محمدرضا", family: "دهقان نيري", father: "رمضان", code: "22025096", base: "1", nationalId: "4433636053", region: "یزد" },
+            { name: "عليرضا", family: "دهقان نيري", father: "سید محمود", code: "11944100", base: "1", nationalId: "4433643701", region: "یزد" },
+            { name: "محمد", family: "دهقان نيري", father: "محمد حسن", code: "22025309", base: "1", nationalId: "4433421103", region: "یزد" },
+            { name: "محسن", family: "دهقاني فيروز آبادي", father: "محمود", code: "22025109", base: "2", nationalId: "4489955006", region: "یزد" },
+            { name: "محمدحسین", family: "ذاکری", father: "علی اکبر", code: "22158176", base: "2", nationalId: "5519968683", region: "یزد" },
+            { name: "سیدعباس", family: "رضوی", father: "سید محمود", code: "22158138", base: "1", nationalId: "4479858628", region: "یزد" },
+            { name: "امير حسين", family: "رنجبر بافقي", father: "محمد", code: "22025116", base: "2", nationalId: "4479968075", region: "یزد" },
+            { name: "حسين", family: "زارع مهرجردي", father: "شعبانعلی", code: "22025130", base: "2", nationalId: "3392448540", region: "یزد" },
+            { name: "سعيد", family: "طالعي بافقي", father: "محمود", code: "22025178", base: "1", nationalId: "4433422371", region: "یزد" },
+            { name: "محسن", family: "علیزاده", father: "ابوالقاسم", code: "22158114", base: "1", nationalId: "4433512011", region: "یزد" },
+            { name: "مهدی", family: "فاتحی", father: "احمد علی", code: "22158145", base: "2", nationalId: "4489957246", region: "یزد" },
+            { name: "محمد حسین", family: "فتاحی", father: "غلامرضا", code: "22158152", base: "2", nationalId: "5519961697", region: "یزد" },
+            { name: "مهدی", family: "قوام آبادی", father: "محمود", code: "22029959", base: "1", nationalId: "2994170949", region: "یزد" },
+            { name: "امین", family: "کاوه", father: "صولت", code: "22158095", base: "1", nationalId: "4420071516", region: "یزد" },
+            { name: "محمد", family: "محمدی", father: "بمانعلی", code: "22158121", base: "2", nationalId: "4433671843", region: "یزد" },
+            { name: "محمد رضا", family: "محمدي پور", father: "حسن", code: "22025323", base: "1", nationalId: "4432508140", region: "یزد" },
+            { name: "امير", family: "منتظري هدش", father: "جلال", code: "22025280", base: "1", nationalId: "4433645699", region: "یزد" },
+            { name: "محمد مهدي", family: "مير شمسي", father: "محمد علی", code: "22025211", base: "1", nationalId: "4432515041", region: "یزد" },
+            { name: "سيد محمد", family: "مير علمي جزستاني", father: "سید ضیاء", code: "11981147", base: "1", nationalId: "4479844171", region: "یزد" },
+            { name: "اسماعيل", family: "نوروزي پامساري", father: "حسن", code: "22025235", base: "1", nationalId: "2721956086", region: "یزد" },
+            { name: "رسول", family: "هادي", father: "محمد", code: "11981309", base: "1", nationalId: "4479946330", region: "یزد" },
+            { name: "احسان", family: "ابوطالبی", father: "عباسعلی", code: "4420337699", base: "3", nationalId: "4420337699", region: "یزد" },
+            { name: "امید", family: "اسماعیلی شمس آباد", father: "محمدعلی", code: "4440050220", base: "3", nationalId: "4440050220", region: "یزد" },
+            { name: "امین", family: "کریمی", father: "صمد", code: "5130025210", base: "3", nationalId: "5130025210", region: "یزد" },
+            { name: "بهنام", family: "خالق دادی", father: "بمانعلی", code: "4432641460", base: "2", nationalId: "4432641460", region: "یزد" },
+            { name: "حجت", family: "عسگری خالق آبادی", father: "محمد", code: "4420374748", base: "3", nationalId: "4420374748", region: "یزد" },
+            { name: "حمزه", family: "فرخی", father: "علیرضا", code: "2400128251", base: "3", nationalId: "2400128251", region: "یزد" },
+            { name: "سجاد", family: "بخشی جوزم", father: "امیر", code: "3140021925", base: "2", nationalId: "3140021925", region: "یزد" },
+            { name: "سید بشیر", family: "حسن زاده", father: "سید اکبر", code: "4420343508", base: "3", nationalId: "4420343508", region: "یزد" },
+            { name: "علی", family: "جعفری ندوشن", father: "قربانعلی", code: "4433238910", base: "2", nationalId: "4433238910", region: "یزد" },
+            { name: "محمد", family: "دهقان سفید کوه", father: "فرج اله", code: "4440078680", base: "3", nationalId: "4440078680", region: "یزد" },
+            { name: "محمد جواد", family: "رحیمیان", father: "کاظم", code: "4459980991", base: "3", nationalId: "4459980991", region: "یزد" },
+            { name: "محمد جواد", family: "ابراهیمی فرد", father: "نوروز", code: "4420622814", base: "3", nationalId: "4420622814", region: "یزد" },
+            { name: "محمد عارف", family: "دشتی", father: "احمد", code: "3621885609", base: "3", nationalId: "3621885609", region: "یزد" },
+            { name: "محمد مهدی", family: "مردانی", father: "فیروز", code: "2530091269", base: "3", nationalId: "2530091269", region: "یزد" },
+            { name: "میثم", family: "سالاری", father: "حبیب اله", code: "4420668271", base: "3", nationalId: "4420668271", region: "یزد" },
+            { name: "وحید", family: "خانی مزرعه عسگری", father: "غلامرضا", code: "4450057953", base: "3", nationalId: "4450057953", region: "یزد" },
+            { name: "سید محمد امین", family: "حسینی", father: "سید جلیل", code: "4433358525", base: "کارورز", nationalId: "4433358525", region: "یزد" },
+            { name: "سید علیرضا", family: "حسینی", father: "سید جمال", code: "4420582677", base: "کارورز", nationalId: "4420582677", region: "یزد" }
+        ];
+
+        const contactData = [
+            { mobile: "09123763018", family: "روحی", name: "پویا", nationalId: "0012519413", row: 1 },
+            { mobile: "09059627476", family: "زاددهش", name: "ملیکا", nationalId: "0022571418", row: 2 },
+            { mobile: "09927247870", family: "اسدی", name: "فاطمه", nationalId: "0024146714", row: 3 },
+            { mobile: "09193943609", family: "گلکار", name: "غلامرضا", nationalId: "0052342387", row: 4 },
+            { mobile: "09109141508", family: "اسدخرقانی", name: "مهدی", nationalId: "0056706383", row: 5 },
+            { mobile: "09126881307", family: "شکوری سراب", name: "نسرین", nationalId: "0057386420", row: 6 },
+            { mobile: "09125122108", family: "مختاری", name: "عباس", nationalId: "0057538328", row: 7 },
+            { mobile: "09125469488", family: "حجازی ضمیر", name: "ثریا", nationalId: "0058994424", row: 8 },
+            { mobile: "09122250276", family: "معینی", name: "شهلا", nationalId: "0066388325", row: 9 },
+            { mobile: "09125154674", family: "عبدالهی سروی", name: "قاسم", nationalId: "0068238428", row: 10 },
+            { mobile: "09126755317", family: "عبداللهی سروی", name: "لیلا", nationalId: "0068484720", row: 11 },
+            { mobile: "09120387129", family: "فراغی چوبری", name: "ابراهیم", nationalId: "0069502889", row: 12 },
+            { mobile: "9123076176", family: "مولوی", name: "علی", nationalId: "0070659214", row: 13 },
+            { mobile: "09122727934", family: "حیدری روشنی", name: "یاسر", nationalId: "0071782575", row: 14 },
+            { mobile: "09126721030", family: "بیدقی", name: "الهام", nationalId: "0073920320", row: 15 },
+            { mobile: "09122845320", family: "احمدی", name: "امیر", nationalId: "0074757271", row: 16 },
+            { mobile: "09122443532", family: "رحمتی", name: "سعید", nationalId: "0075500310", row: 17 },
+            { mobile: "09126837541", family: "محمدی مجد", name: "حانیه", nationalId: "0076420094", row: 18 },
+            { mobile: "09122472574", family: "نصیری", name: "جواد", nationalId: "0080648606", row: 19 },
+            { mobile: "09122852457", family: "نجفی", name: "حامد", nationalId: "0082846901", row: 20 },
+            { mobile: "09363045777", family: "کریمی", name: "علی اکبر", nationalId: "0323188184", row: 21 },
+            { mobile: "09134557703", family: "جعفری ندوشن", name: "علی", nationalId: "0370991516", row: 22 },
+            { mobile: "09126025043", family: "فکورمطلق", name: "محمد", nationalId: "0453578578", row: 23 },
+            { mobile: "09124721403", family: "عاشوری", name: "احسانه", nationalId: "0491877714", row: 24 },
+            { mobile: "9122443296", family: "امیرمحمدی", name: "جواد", nationalId: "0493476946", row: 25 },
+            { mobile: "09399206366", family: "کاکائی", name: "علیرضا", nationalId: "0534765300", row: 26 },
+            { mobile: "09193677077", family: "رشیدیان طرقی", name: "بابک", nationalId: "0921826729", row: 27 },
+            { mobile: "09127632541", family: "سعادت", name: "هانیه", nationalId: "0941590682", row: 28 },
+            { mobile: "9134042579", family: "توکلی افجدی", name: "رسول", nationalId: "1110865589", row: 29 },
+            { mobile: "09134471948", family: "رمضانی", name: "میثم", nationalId: "1160044473", row: 30 },
+            { mobile: "09134342653", family: "کدخدائی", name: "امید", nationalId: "1160182647", row: 31 },
+            { mobile: "09133228198", family: "ربیعی", name: "مقداد", nationalId: "1199882003", row: 32 },
+            { mobile: "09133226259", family: "محمدزمانی", name: "مهرداد", nationalId: "1199883069", row: 33 },
+            { mobile: "09132219101", family: "فخارشهرضا", name: "مجید", nationalId: "1199887684", row: 34 },
+            { mobile: "09131050080", family: "فرجام", name: "عماد", nationalId: "1199888702", row: 35 },
+            { mobile: "09377396611", family: "افشاری", name: "علیرضا", nationalId: "1199918806", row: 36 },
+            { mobile: "09138225537", family: "درخشانی", name: "سجاد", nationalId: "1200020014", row: 37 },
+            { mobile: "09132726765", family: "خوشنویسان", name: "سجاد", nationalId: "1210017849", row: 38 },
+            { mobile: "09133232895", family: "عرب بافرانی", name: "اسماعیل", nationalId: "1249509831", row: 39 },
+            { mobile: "09134431469", family: "مالکی رستم آبادی", name: "مازیار", nationalId: "1270435191", row: 40 },
+            { mobile: "09162003891", family: "ناظمی", name: "حسین", nationalId: "1274147417", row: 41 },
+            { mobile: "09126985047", family: "عبداللهی سروی", name: "رسول", nationalId: "1284726681", row: 42 },
+            { mobile: "09138193046", family: "عطائی پروانه", name: "رضا", nationalId: "1287405436", row: 43 },
+            { mobile: "9131669932", family: "خیری حبیب آبادی", name: "علیرضا", nationalId: "1288421036", row: 44 },
+            { mobile: "9132269541", family: "محمدی", name: "مجتبی", nationalId: "1291995641", row: 45 },
+            { mobile: "09339590102", family: "سلطانی", name: "امید", nationalId: "1292158311", row: 46 },
+            { mobile: "09134021301", family: "صفوی", name: "هادی", nationalId: "1292474777", row: 47 },
+            { mobile: "9132108994", family: "عطائی", name: "سیدحسن", nationalId: "1292499982", row: 48 },
+            { mobile: "09194156301", family: "امین ابربکوه", name: "حیدر", nationalId: "1461755263", row: 49 },
+            { mobile: "09191249171", family: "تقی زاده ثمرین", name: "جعفر", nationalId: "1461929385", row: 50 },
+            { mobile: "09121901779", family: "رنج پور", name: "مریم", nationalId: "1651868050", row: 51 },
+            { mobile: "09162315755", family: "متقی راد", name: "محمدسجاد", nationalId: "1741975824", row: 52 },
+            { mobile: "09134544059", family: "مال اسد", name: "سیاوش", nationalId: "1757584821", row: 53 },
+            { mobile: "09022262366", family: "براتی", name: "محمد", nationalId: "1931041466", row: 54 },
+            { mobile: "09134724602", family: "حیدری", name: "رضا", nationalId: "1940423457", row: 55 },
+            { mobile: "09179234347", family: "کریمی", name: "محمدحسین", nationalId: "2392099308", row: 56 },
+            { mobile: "09179227899", family: "موسوی", name: "سیدعبدالصمد", nationalId: "2392203504", row: 57 },
+            { mobile: "09366120144", family: "فرخی", name: "حمزه", nationalId: "2400128251", row: 58 },
+            { mobile: "09179525669", family: "مردانی", name: "محمدمهدی", nationalId: "2530091269", row: 59 },
+            { mobile: "09113321985", family: "رفیعی", name: "سیدعلیرضا", nationalId: "2593377739", row: 60 },
+            { mobile: "09125398357", family: "جاهد", name: "حسین", nationalId: "2721493825", row: 61 },
+            { mobile: "09137740180", family: "نوروزی پامساری", name: "اسماعیل", nationalId: "2721956086", row: 62 },
+            { mobile: "09138520489", family: "قوام آبادی", name: "مهدی", nationalId: "2994170949", row: 63 },
+            { mobile: "09130728056", family: "تیموری آسفیچی", name: "حسن", nationalId: "3080020987", row: 64 },
+            { mobile: "09134510389", family: "بخشی جوزم", name: "سجاد", nationalId: "3140021925", row: 65 },
+            { mobile: "09135027894", family: "قاسمی نژادافشار", name: "مظفر", nationalId: "3179944374", row: 66 },
+            { mobile: "09028750363", family: "سیاه کمری", name: "سینا", nationalId: "3241780821", row: 67 },
+            { mobile: "09137784228", family: "زارع مهرجردی", name: "حسین", nationalId: "3392448540", row: 68 },
+            { mobile: "09133552334", family: "دشتی رحمت ابادی", name: "محمدعارف", nationalId: "3621885609", row: 69 },
+            { mobile: "09187034668", family: "نجفی", name: "غلامرضا", nationalId: "3920035739", row: 70 },
+            { mobile: "9190239430", family: "بابائی", name: "رحمان", nationalId: "3933139651", row: 71 },
+            { mobile: "09120821693", family: "زارعی", name: "حامد", nationalId: "4073205161", row: 72 },
+            { mobile: "09166769661", family: "یاراحمدی", name: "علی", nationalId: "4210243078", row: 73 },
+            { mobile: "09138222077", family: "عربلو", name: "علیرضا", nationalId: "4269936347", row: 74 },
+            { mobile: "09031046802", family: "نوری", name: "محمود", nationalId: "4285557223", row: 75 },
+            { mobile: "9126845563", family: "ذوالقدر", name: "مریم", nationalId: "4324351236", row: 76 },
+            { mobile: "09132738901", family: "کاوه قهفرخی", name: "امین", nationalId: "4420071516", row: 77 },
+            { mobile: "09191249171", family: "تقی زاده", name: "علیرضا", nationalId: "4420161337", row: 78 },
+            { mobile: "09130726423", family: "ابوطالبی", name: "احسان", nationalId: "4420337699", row: 79 },
+            { mobile: "09133556504", family: "حسن زاده", name: "سیدبشیر", nationalId: "4420343508", row: 80 },
+            { mobile: "09133563770", family: "خالق دادی", name: "بهنام", nationalId: "4420346711", row: 81 },
+            { mobile: "9135179474", family: "عسگری خالق آبادی", name: "حجت", nationalId: "4420374748", row: 82 },
+            { mobile: "09165683018", family: "حسینی", name: "سیدعلیرضا", nationalId: "4420582677", row: 83 },
+            { mobile: "09133542146", family: "ابراهیمی فرد", name: "محمدجواد", nationalId: "4420622814", row: 84 },
+            { mobile: "09134542476", family: "سالاری", name: "میثم", nationalId: "4420668271", row: 85 },
+            { mobile: "09138509134", family: "محمدی پور", name: "محمدرضا", nationalId: "4432508140", row: 86 },
+            { mobile: "09138512672", family: "میرشمسی", name: "محمدمهدی", nationalId: "4432515041", row: 87 },
+            { mobile: "09133549803", family: "بهجت", name: "مجتبی", nationalId: "4432516755", row: 88 },
+            { mobile: "09103315119", family: "دهقان نیری", name: "وحید", nationalId: "4432520922", row: 89 },
+            { mobile: "9133534990", family: "حسینی", name: "سیدمحمدامین", nationalId: "4433358525", row: 90 },
+            { mobile: "09137242677", family: "دهقان نیری", name: "محمد", nationalId: "4433421103", row: 91 },
+            { mobile: "09132598661", family: "طالعی بافقی", name: "سعید", nationalId: "4433422371", row: 92 },
+            { mobile: "09136708536", family: "اسدی", name: "محمدرضا", nationalId: "4433482862", row: 93 },
+            { mobile: "09138526694", family: "علی زاده فخرآبادی", name: "محسن", nationalId: "4433512011", row: 94 },
+            { mobile: "09138504749", family: "خرسند", name: "عباس", nationalId: "4433586811", row: 95 },
+            { mobile: "09129459606", family: "دهقان نیری", name: "سیدمحمدرضا", nationalId: "4433636053", row: 96 },
+            { mobile: "09138534438", family: "دهقان نیری", name: "علیرضا", nationalId: "4433643701", row: 97 },
+            { mobile: "09132741648", family: "منتظری هدش", name: "امیر", nationalId: "4433645699", row: 98 },
+            { mobile: "09138558996", family: "محمدی", name: "محمد", nationalId: "4433671843", row: 99 },
+            { mobile: "09138582879", family: "اسمعیلی شمس آباد", name: "امید", nationalId: "4440050220", row: 100 },
+            { mobile: "9140917238", family: "دهقان سفیدکوه", name: "محمد", nationalId: "4440078680", row: 101 },
+            { mobile: "9120798869", family: "عرفانی", name: "مهدی", nationalId: "4449879414", row: 102 },
+            { mobile: "09134514501", family: "حوله بافی", name: "حسن", nationalId: "4449924843", row: 103 },
+            { mobile: "09138496047", family: "خانی مزرعه عسکری", name: "وحید", nationalId: "4450057953", row: 104 },
+            { mobile: "09138525074", family: "خانی مزرعه آخوند", name: "ابوالفضل", nationalId: "4450066480", row: 105 },
+            { mobile: "09132521526", family: "رحیمیان", name: "محمدجواد", nationalId: "4459980991", row: 106 },
+            { mobile: "09132559915", family: "زارع ارنانی", name: "مصطفی", nationalId: "4469965693", row: 107 },
+            { mobile: "09133526458", family: "میرعلمی", name: "سیدمحمد", nationalId: "4479844171", row: 108 },
+            { mobile: "09132733933", family: "رضوی خوسفی", name: "سیدعباس", nationalId: "4479858628", row: 109 },
+            { mobile: "09132554313", family: "هادی", name: "رسول", nationalId: "4479946330", row: 110 },
+            { mobile: "09962377131", family: "توکلی بنیزی", name: "حسین", nationalId: "4479949951", row: 111 },
+            { mobile: "09133505770", family: "رنجبربافقی", name: "امیرحسین", nationalId: "4479968075", row: 112 },
+            { mobile: "09137744877", family: "دهقانی فیروزآبادی", name: "محسن", nationalId: "4489955006", row: 113 },
+            { mobile: "09134538767", family: "فاتحی فیروزآبادی", name: "مهدی", nationalId: "4489957246", row: 114 },
+            { mobile: "09137372874", family: "حیدری سورشجانی", name: "مصطفی", nationalId: "4623478939", row: 115 },
+            { mobile: "09133849138", family: "فاضلیان", name: "محسن", nationalId: "4650666651", row: 116 },
+            { mobile: "09162656119", family: "خادمی", name: "احسان", nationalId: "4849897401", row: 117 },
+            { mobile: "09132225129", family: "اسماعیلی عطاآبادی", name: "مجید", nationalId: "5129963441", row: 118 },
+            { mobile: "09175067317", family: "کریمی", name: "امین", nationalId: "5130025210", row: 119 },
+            { mobile: "09138690935", family: "احمدی", name: "محمد", nationalId: "5419954893", row: 120 },
+            { mobile: "09132355530", family: "حیدری", name: "ایمان", nationalId: "5419981033", row: 121 },
+            { mobile: "09134554394", family: "فتاحی زارچ", name: "محمدحسین", nationalId: "5519961697", row: 122 },
+            { mobile: "09130016475", family: "ذاکری زارچ", name: "محمدحسین", nationalId: "5519968683", row: 123 },
+            { mobile: "09353214567", family: "حسنی سجزی", name: "علیرضا", nationalId: "5650006652", row: 124 },
+            { mobile: "09134611904", family: "داودزاده", name: "سجاد", nationalId: "5929950857", row: 125 },
+            { mobile: "09167173906", family: "ابراهیمیان", name: "هادی", nationalId: "5929984972", row: 126 },
+            { mobile: "09126876544", family: "رحمتی", name: "مصطفی", nationalId: "6179971242", row: 127 },
+            { mobile: "09132078962", family: "عطارد", name: "ابراهیم", nationalId: "6219406801", row: 128 },
+            { mobile: "09121450177", family: "جوانمرد", name: "یاسین", nationalId: "6279879550", row: 129 }
+        ];
+
+        const employees = employeesRaw.map(emp => {
+            const found = personnelList.find(p => p.name === emp.name && p.family === emp.family);
+            const formula = formulaMap[emp.code] || getDefaultFormula(emp.region, emp.base);
+            return {
+                ...emp,
+                formula: formula,
+                password: (emp.code === "ندارد") ? "1234" : emp.code,
+                personnelCode: found ? found.code : ''
+            };
+        });
+
+        employees.sort((a, b) => a.name.localeCompare(b.name, 'fa'));
+
+        const mileageStats = {
+            "17118": { passenger: 3187, freight: 2954, workHours: 262, maneuverHours: 14, cooperation: 4177000, mealCount: 12 },
+            "17133": { passenger: 2414, freight: 2424, workHours: 204, maneuverHours: 6, cooperation: 1832500, mealCount: 13 },
+            "17154": { passenger: 0, freight: 4500, workHours: 345, maneuverHours: 0, cooperation: 25000000, mealCount: 13 },
+            "17059": { passenger: 0, freight: 3092, workHours: 176, maneuverHours: 23, cooperation: 13500000, mealCount: 13 },
+            "17144": { passenger: 2414, freight: 0, workHours: 288, maneuverHours: 220, cooperation: 0, mealCount: 17 },
+            "17147": { passenger: 2570, freight: 330, workHours: 242, maneuverHours: 140, cooperation: 0, mealCount: 11 },
+            "17153": { passenger: 2414, freight: 2683, workHours: 235, maneuverHours: 27, cooperation: 7096875, mealCount: 14 },
+            "17087": { passenger: 1980, freight: 3325, workHours: 217, maneuverHours: 0, cooperation: 7831875, mealCount: 14 },
+            "17104": { passenger: 2820, freight: 2130, workHours: 359, maneuverHours: 96, cooperation: 0, mealCount: 12 },
+            "17058": { passenger: 1360, freight: 0, workHours: 286, maneuverHours: 216, cooperation: 0, mealCount: 0 },
+            "17096": { passenger: 2832, freight: 3065, workHours: 270, maneuverHours: 24, cooperation: 27000000, mealCount: 12 },
+            "17081": { passenger: 0, freight: 3057, workHours: 201, maneuverHours: 5, cooperation: 9935625, mealCount: 19 },
+            "17084": { passenger: 360, freight: 3570, workHours: 251, maneuverHours: 60, cooperation: 0, mealCount: 14 },
+            "17091": { passenger: 1340, freight: 3749, workHours: 308, maneuverHours: 63, cooperation: 18274375, mealCount: 20 },
+            "17064": { passenger: 4675, freight: 2497, workHours: 361, maneuverHours: 74, cooperation: 22500000, mealCount: 9 },
+            "17060": { passenger: 989, freight: 0, workHours: 296, maneuverHours: 192, cooperation: 11250000, mealCount: 9 },
+            "17061": { passenger: 3821, freight: 1252, workHours: 361, maneuverHours: 136, cooperation: 24750000, mealCount: 11 },
+            "17065": { passenger: 2832, freight: 2016, workHours: 203, maneuverHours: 11, cooperation: 9000000, mealCount: 9 },
+            "17066": { passenger: 0, freight: 3061, workHours: 176, maneuverHours: 3, cooperation: 13500000, mealCount: 15 },
+            "17067": { passenger: 4970, freight: 2555, workHours: 370, maneuverHours: 52, cooperation: 4800000, mealCount: 10 },
+            "17068": { passenger: 3821, freight: 1077, workHours: 270, maneuverHours: 85, cooperation: 19650000, mealCount: 8 },
+            "17114": { passenger: 0, freight: 3206, workHours: 176, maneuverHours: 23, cooperation: 11250000, mealCount: 15 },
+            "17073": { passenger: 3187, freight: 2355, workHours: 251, maneuverHours: 37, cooperation: 1419375, mealCount: 14 },
+            "17074": { passenger: 1207, freight: 3166, workHours: 220, maneuverHours: 14, cooperation: 8354000, mealCount: 15 },
+            "17075": { passenger: 2414, freight: 2659, workHours: 249, maneuverHours: 27, cooperation: 7309750, mealCount: 13 },
+            "17076": { passenger: 0, freight: 4097, workHours: 199, maneuverHours: 19, cooperation: 3785000, mealCount: 12 },
+            "17077": { passenger: 1207, freight: 3392, workHours: 202, maneuverHours: 3, cooperation: 3654875, mealCount: 14 },
+            "17078": { passenger: 2414, freight: 2493, workHours: 200, maneuverHours: 5, cooperation: 7831875, mealCount: 14 },
+            "17080": { passenger: 0, freight: 576, workHours: 176, maneuverHours: 0, cooperation: 0, mealCount: 0 },
+            "17083": { passenger: 0, freight: 3276, workHours: 176, maneuverHours: 14, cooperation: 3311875, mealCount: 14 },
+            "17088": { passenger: 2300, freight: 1630, workHours: 233, maneuverHours: 84, cooperation: 0, mealCount: 10 },
+            "17090": { passenger: 1207, freight: 3212, workHours: 226, maneuverHours: 15, cooperation: 7831875, mealCount: 15 },
+            "17092": { passenger: 1207, freight: 3408, workHours: 206, maneuverHours: 0, cooperation: 3132750, mealCount: 14 },
+            "17097": { passenger: 1207, freight: 1122, workHours: 268, maneuverHours: 200, cooperation: 0, mealCount: 27 },
+            "17098": { passenger: 1207, freight: 3344, workHours: 212, maneuverHours: 0, cooperation: 3132750, mealCount: 12 },
+            "17102": { passenger: 2832, freight: 3259, workHours: 237, maneuverHours: 11, cooperation: 18000000, mealCount: 19 },
+            "17099": { passenger: 2832, freight: 2229, workHours: 211, maneuverHours: 54, cooperation: 4500000, mealCount: 13 },
+            "17100": { passenger: 0, freight: 3338, workHours: 176, maneuverHours: 22, cooperation: 10000000, mealCount: 15 },
+            "17103": { passenger: 2832, freight: 2517, workHours: 245, maneuverHours: 16, cooperation: 23000000, mealCount: 10 },
+            "17108": { passenger: 2680, freight: 0, workHours: 384, maneuverHours: 308, cooperation: 0, mealCount: 13 },
+            "17109": { passenger: 1340, freight: 3208, workHours: 267, maneuverHours: 24, cooperation: 2610625, mealCount: 18 },
+            "17112": { passenger: 989, freight: 2096, workHours: 176, maneuverHours: 19, cooperation: 2250000, mealCount: 10 },
+            "17113": { passenger: 3382, freight: 3150, workHours: 270, maneuverHours: 6, cooperation: 9000000, mealCount: 13 },
+            "17071": { passenger: 2832, freight: 3624, workHours: 374, maneuverHours: 78, cooperation: 24750000, mealCount: 14 },
+            "17125": { passenger: 0, freight: 3057, workHours: 183, maneuverHours: 18, cooperation: 3785000, mealCount: 12 },
+            "17116": { passenger: 3187, freight: 3744, workHours: 300, maneuverHours: 31, cooperation: 4177000, mealCount: 14 },
+            "17124": { passenger: 0, freight: 2635, workHours: 176, maneuverHours: 8, cooperation: 6150625, mealCount: 15 },
+            "17115": { passenger: 0, freight: 1940, workHours: 176, maneuverHours: 1, cooperation: 0, mealCount: 10 },
+            "17121": { passenger: 0, freight: 4458, workHours: 251, maneuverHours: 25, cooperation: 11486750, mealCount: 14 },
+            "17117": { passenger: 0, freight: 3107, workHours: 176, maneuverHours: 6, cooperation: 3654875, mealCount: 13 },
+            "17089": { passenger: 0, freight: 1661, workHours: 176, maneuverHours: 87, cooperation: 29200000, mealCount: 14 },
+            "17123": { passenger: 0, freight: 2005, workHours: 176, maneuverHours: 70, cooperation: 23200000, mealCount: 15 },
+            "17119": { passenger: 1978, freight: 3814, workHours: 244, maneuverHours: 19, cooperation: 11250000, mealCount: 12 },
+            "17126": { passenger: 0, freight: 1893, workHours: 176, maneuverHours: 56, cooperation: 13500000, mealCount: 10 },
+            "17127": { passenger: 0, freight: 0, workHours: 176, maneuverHours: 48, cooperation: 0, mealCount: 6 },
+            "17128": { passenger: 0, freight: 0, workHours: 235, maneuverHours: 180, cooperation: 12500000, mealCount: 9 },
+            "17129": { passenger: 3187, freight: 936, workHours: 335, maneuverHours: 206, cooperation: 3851250, mealCount: 21 },
+            "17130": { passenger: 0, freight: 2999, workHours: 236, maneuverHours: 44, cooperation: 1419375, mealCount: 14 },
+            "17131": { passenger: 4494, freight: 2586, workHours: 259, maneuverHours: 25, cooperation: 0, mealCount: 11 },
+            "17132": { passenger: 236, freight: 222, workHours: 176, maneuverHours: 148, cooperation: 0, mealCount: 15 },
+            "17135": { passenger: 1207, freight: 3416, workHours: 208, maneuverHours: 1, cooperation: 4731250, mealCount: 13 },
+            "17136": { passenger: 1980, freight: 401, workHours: 320, maneuverHours: 252, cooperation: 888750, mealCount: 13 },
+            "17139": { passenger: 1780, freight: 2000, workHours: 258, maneuverHours: 84, cooperation: 0, mealCount: 11 },
+            "17140": { passenger: 0, freight: 1943, workHours: 176, maneuverHours: 18, cooperation: 3785000, mealCount: 10 },
+            "17146": { passenger: 0, freight: 4868, workHours: 210, maneuverHours: 10, cooperation: 6150625, mealCount: 15 },
+            "17148": { passenger: 2080, freight: 0, workHours: 351, maneuverHours: 306, cooperation: 0, mealCount: 13 },
+            "17149": { passenger: 2080, freight: 2643, workHours: 237, maneuverHours: 30, cooperation: 3311875, mealCount: 14 },
+            "17151": { passenger: 0, freight: 2275, workHours: 176, maneuverHours: 39, cooperation: 20000000, mealCount: 14 },
+            "17142": { passenger: 989, freight: 2684, workHours: 249, maneuverHours: 37, cooperation: 4000000, mealCount: 10 },
+            "17152": { passenger: 0, freight: 4937, workHours: 210, maneuverHours: 11, cooperation: 0, mealCount: 15 },
+            "17141": { passenger: 0, freight: 3218, workHours: 176, maneuverHours: 38, cooperation: 19200000, mealCount: 16 },
+            "17072": { passenger: 989, freight: 700, workHours: 382, maneuverHours: 332, cooperation: 0, mealCount: 18 },
+            "17093": { passenger: 2123, freight: 3169, workHours: 367, maneuverHours: 63, cooperation: 1566375, mealCount: 21 },
+            "17161": { passenger: 989, freight: 3296, workHours: 176, maneuverHours: 11, cooperation: 9000000, mealCount: 13 },
+            "17069": { passenger: 3686, freight: 1432, workHours: 193, maneuverHours: 32, cooperation: 9000000, mealCount: 9 },
+            "17070": { passenger: 582, freight: 5941, workHours: 230, maneuverHours: 52, cooperation: 4800000, mealCount: 14 },
+            "17079": { passenger: 1207, freight: 4143, workHours: 240, maneuverHours: 21, cooperation: 0, mealCount: 15 },
+            "17094": { passenger: 3287, freight: 2358, workHours: 235, maneuverHours: 13, cooperation: 5743375, mealCount: 13 },
+            "17101": { passenger: 0, freight: 2647, workHours: 176, maneuverHours: 21, cooperation: 6750000, mealCount: 12 },
+            "17145": { passenger: 989, freight: 1623, workHours: 176, maneuverHours: 48, cooperation: 10000000, mealCount: 14 },
+            "17045": { passenger: 10778, freight: 0, workHours: 288, maneuverHours: 0, cooperation: 0, mealCount: 9 },
+            "17043": { passenger: 2414, freight: 0, workHours: 287, maneuverHours: 192, cooperation: 0, mealCount: 10 }
+        };
+
+        // --------------------------------------------------------------
+        //  DOM references
+        // --------------------------------------------------------------
+        const loginSection = document.getElementById('loginSection');
+        const mainContent = document.getElementById('mainContent');
+        const loginSelect = document.getElementById('loginSelect');
+        const loginPassword = document.getElementById('loginPassword');
+        const loginBtn = document.getElementById('loginBtn');
+        const loginError = document.getElementById('loginError');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const adminLogoutBtn = document.getElementById('adminLogoutBtn');
+
+        const adminToggleLink = document.getElementById('adminToggleLink');
+        const adminLoginBox = document.getElementById('adminLoginBox');
+        const adminUser = document.getElementById('adminUser');
+        const adminPass = document.getElementById('adminPass');
+        const adminLoginBtn = document.getElementById('adminLoginBtn');
+        const adminLoginCancel = document.getElementById('adminLoginCancel');
+        const adminLoginError = document.getElementById('adminLoginError');
+        const adminSelector = document.getElementById('adminSelector');
+        const adminEmpSelect = document.getElementById('adminEmpSelect');
+
+        const searchCodeInput = document.getElementById('searchCodeInput');
+        const searchCodeBtn = document.getElementById('searchCodeBtn');
+        const searchResultMsg = document.getElementById('searchResultMsg');
+
+        const contactSearch = document.getElementById('contactSearch');
+        const contactSearchBtn = document.getElementById('contactSearchBtn');
+        const contactResult = document.getElementById('contactResult');
+
+        const dispName = document.getElementById('dispName');
+        const dispFamily = document.getElementById('dispFamily');
+        const dispFather = document.getElementById('dispFather');
+        const dispNationalId = document.getElementById('dispNationalId');
+        const dispRegion = document.getElementById('dispRegion');
+        const dispBase = document.getElementById('dispBase');
+        const dispCode = document.getElementById('dispCode');
+        const dispPersonnelCode = document.getElementById('dispPersonnelCode');
+
+        const inputG = document.getElementById('inputG');
+        const inputH = document.getElementById('inputH');
+        const inputI = document.getElementById('inputI');
+        const inputJ = document.getElementById('inputJ');
+        const inputL = document.getElementById('inputL');
+        const inputServis = document.getElementById('inputServis');
+        const resultK = document.getElementById('resultK');
+        const resultTotal = document.getElementById('resultTotal');
+        const resultBox = document.getElementById('resultBox');
+        const employeeInfo = document.getElementById('employeeInfo');
+        const formulaDisplay = document.getElementById('formulaDisplay');
+        const formulaError = document.getElementById('formulaError');
+        const formulaPassword = document.getElementById('formulaPassword');
+        const showFormulaBtn = document.getElementById('showFormulaBtn');
+        const calcBtn = document.getElementById('calcBtn');
+        const resetBtn = document.getElementById('resetBtn');
+
+        const adminMileagePanel = document.getElementById('adminMileagePanel');
+        const mileageTableWrapper = document.getElementById('mileageTableWrapper');
+        const closeMileagePanelBtn = document.getElementById('closeMileagePanel');
+
+        // --------------------------------------------------------------
+        //  State
+        // --------------------------------------------------------------
+        let currentEmployee = null;
+        let isAdmin = false;
+        let lastG = null, lastH = null, lastI = null, lastJ = null;
+        let formulaVisible = false;
+
+        // --------------------------------------------------------------
+        //  Helpers
+        // --------------------------------------------------------------
+        function formatNumber(n) {
+            if (n === undefined || n === null || isNaN(n)) return '—';
+            return Math.round(n).toLocaleString('fa-IR');
+        }
+
+        function getEmployeeByCode(code) {
+            return employees.find(e => e.code === code) || null;
+        }
+
+        function flashElement(el) {
+            if (!el) return;
+            el.classList.remove('flash');
+            void el.offsetWidth;
+            el.classList.add('flash');
+            setTimeout(() => el.classList.remove('flash'), 600);
+        }
+
+        function displayEmployeeInfo(emp) {
+            if (emp) {
+                dispName.textContent = emp.name;
+                dispFamily.textContent = emp.family;
+                dispFather.textContent = emp.father;
+                dispNationalId.textContent = emp.nationalId;
+                dispRegion.textContent = emp.region;
+                dispBase.textContent = emp.base;
+                dispCode.textContent = emp.code;
+                dispPersonnelCode.textContent = emp.personnelCode || '—';
+            } else {
+                dispName.textContent = '—';
+                dispFamily.textContent = '—';
+                dispFather.textContent = '—';
+                dispNationalId.textContent = '—';
+                dispRegion.textContent = '—';
+                dispBase.textContent = '—';
+                dispCode.textContent = '—';
+                dispPersonnelCode.textContent = '—';
+            }
+            flashElement(employeeInfo);
+        }
+
+        function renderFormula() {
+            formulaError.style.display = 'none';
+            if (!formulaVisible) {
+                formulaDisplay.innerHTML = `<span class="en-hint">🔐 برای مشاهده فرمول، رمز را وارد کرده و کلیک کنید.</span>`;
+                return;
+            }
+
+            if (!currentEmployee) {
+                formulaDisplay.innerHTML = `<span class="en-hint">لطفاً یک کارمند انتخاب کنید.</span>`;
+                return;
+            }
+
+            const baseFormula = currentEmployee.formula;
+            if (lastG !== null && lastH !== null && lastI !== null && lastJ !== null) {
+                const displayText = baseFormula
+                    .replace(/G/g, lastG.toLocaleString('fa-IR'))
+                    .replace(/H/g, lastH.toLocaleString('fa-IR'))
+                    .replace(/I/g, lastI.toLocaleString('fa-IR'))
+                    .replace(/J/g, lastJ.toLocaleString('fa-IR'));
+                formulaDisplay.innerHTML = `<strong>فرمول با مقادیر عددی:</strong> ${displayText}`;
+            } else {
+                const persianFormula = baseFormula
+                    .replace(/G/g, 'سیر مسافری')
+                    .replace(/H/g, 'سیر باری')
+                    .replace(/I/g, 'ساعت کاری')
+                    .replace(/J/g, 'ساعت مانور');
+                formulaDisplay.innerHTML = `<strong>فرمول اختصاصی:</strong> ${persianFormula}`;
+            }
+        }
+
+        function calculateMileageAmount(formula, G, H, I, J) {
+            const evalStr = formula
+                .replace(/G/g, `(${G})`)
+                .replace(/H/g, `(${H})`)
+                .replace(/I/g, `(${I})`)
+                .replace(/J/g, `(${J})`);
+            try {
+                const result = new Function(`return (${evalStr})`)();
+                return (isNaN(result) || !isFinite(result)) ? 0 : result;
+            } catch (e) {
+                return 0;
+            }
+        }
+
+        function renderAdminMileageTable() {
+            let html = `<table>
+                <thead>
+                    <tr>
+                        <th>ردیف</th>
+                        <th>نام</th>
+                        <th>نام خانوادگی</th>
+                        <th>ناحیه</th>
+                        <th>کدپرسنلی</th>
+                        <th>پایه</th>
+                        <th>سیر مسافری</th>
+                        <th>سیر باری</th>
+                        <th>ساعت کاری</th>
+                        <th>ساعت مانور</th>
+                        <th>همکاری (ریال)</th>
+                        <th>تعداد غذا</th>
+                        <th>مبلغ کیلومتراژ</th>
+                        <th>جمع کل</th>
+                    </tr>
+                </thead>
+                <tbody>`;
+
+            let rowIndex = 0;
+            let totalPassenger = 0, totalFreight = 0, totalWorkHours = 0,
+                totalManeuver = 0, totalCoop = 0, totalMeal = 0,
+                totalMileage = 0, totalGrand = 0;
+
+            employees.forEach(emp => {
+                const personnelCode = emp.personnelCode;
+                const stats = mileageStats[personnelCode] || { passenger: 0, freight: 0, workHours: 0, maneuverHours: 0, cooperation: 0, mealCount: 0 };
+                const G = stats.passenger;
+                const H = stats.freight;
+                const I = stats.workHours;
+                const J = stats.maneuverHours;
+                const coop = stats.cooperation || 0;
+                const meal = stats.mealCount || 0;
+
+                const mileageAmount = calculateMileageAmount(emp.formula, G, H, I, J);
+                const grandTotal = mileageAmount + coop;
+
+                totalPassenger += G;
+                totalFreight += H;
+                totalWorkHours += I;
+                totalManeuver += J;
+                totalCoop += coop;
+                totalMeal += meal;
+                totalMileage += mileageAmount;
+                totalGrand += grandTotal;
+
+                rowIndex++;
+                html += `<tr>
+                    <td>${rowIndex}</td>
+                    <td>${emp.name}</td>
+                    <td>${emp.family}</td>
+                    <td>${emp.region}</td>
+                    <td>${personnelCode}</td>
+                    <td>${emp.base}</td>
+                    <td>${formatNumber(G)}</td>
+                    <td>${formatNumber(H)}</td>
+                    <td>${formatNumber(I)}</td>
+                    <td>${formatNumber(J)}</td>
+                    <td>${formatNumber(coop)}</td>
+                    <td>${meal}</td>
+                    <td>${formatNumber(mileageAmount)}</td>
+                    <td>${formatNumber(grandTotal)}</td>
+                </tr>`;
+            });
+
+            html += `<tr class="summary-row">
+                <td colspan="6" style="text-align:left; font-weight:700;">جمع کل</td>
+                <td>${formatNumber(totalPassenger)}</td>
+                <td>${formatNumber(totalFreight)}</td>
+                <td>${formatNumber(totalWorkHours)}</td>
+                <td>${formatNumber(totalManeuver)}</td>
+                <td>${formatNumber(totalCoop)}</td>
+                <td>${formatNumber(totalMeal)}</td>
+                <td>${formatNumber(totalMileage)}</td>
+                <td>${formatNumber(totalGrand)}</td>
+            </tr>`;
+
+            html += `</tbody></table>`;
+            mileageTableWrapper.innerHTML = html;
+        }
+
+        // --------------------------------------------------------------
+        //  Populate dropdowns
+        // --------------------------------------------------------------
+        function populateLoginSelect() {
+            loginSelect.innerHTML = '<option value="">— انتخاب کنید —</option>';
+            employees.forEach(emp => {
+                const opt = document.createElement('option');
+                opt.value = emp.code;
+                opt.textContent = `${emp.name} ${emp.family} (${emp.region})`;
+                loginSelect.appendChild(opt);
+            });
+        }
+
+        function populateAdminSelect() {
+            adminEmpSelect.innerHTML = '<option value="">— انتخاب کارمند —</option>';
+            employees.forEach(emp => {
+                const opt = document.createElement('option');
+                opt.value = emp.code;
+                opt.textContent = `${emp.name} ${emp.family} (${emp.region}) - ${emp.code}`;
+                adminEmpSelect.appendChild(opt);
+            });
+        }
+
+        // --------------------------------------------------------------
+        //  Search by code
+        // --------------------------------------------------------------
+        function searchEmployeeByCode() {
+            const code = searchCodeInput.value.trim();
+            if (!code) {
+                searchResultMsg.textContent = '⚠️ لطفاً کد انحصاری را وارد کنید.';
+                searchResultMsg.className = 'search-result-msg error';
+                return;
+            }
+            const emp = getEmployeeByCode(code);
+            if (emp) {
+                loginSelect.value = emp.code;
+                searchResultMsg.textContent = `✅ کارمند ${emp.name} ${emp.family} با کد ${emp.code} پیدا شد.`;
+                searchResultMsg.className = 'search-result-msg success';
+                loginPassword.focus();
+            } else {
+                searchResultMsg.textContent = `❌ هیچ کارمندی با کد "${code}" یافت نشد.`;
+                searchResultMsg.className = 'search-result-msg error';
+            }
+        }
+
+        // --------------------------------------------------------------
+        //  Contact search
+        // --------------------------------------------------------------
+        function searchContact() {
+            const family = contactSearch.value.trim();
+
+            if (!family) {
+                contactResult.innerHTML = `<div class="no-result">👤 لطفاً نام خانوادگی را وارد کنید.</div>`;
+                return;
+            }
+
+            const results = contactData.filter(item => item.family.startsWith(family));
+
+            if (results.length === 0) {
+                contactResult.innerHTML = `<div class="no-result">❌ هیچ شخصی با نام خانوادگی شروع‌شونده با "${family}" یافت نشد.</div>`;
+                return;
+            }
+
+            let html = '';
+            results.forEach(item => {
+                html += `<div class="contact-item">`;
+                html += `<span class="label">نام:</span><span class="value">${item.name}</span>`;
+                html += `<span class="label">نام خانوادگی:</span><span class="value">${item.family}</span>`;
+                html += `<span class="label">شماره موبایل:</span><span class="value">${item.mobile}</span>`;
+                if (isAdmin) {
+                    html += `<span class="label">کد ملی:</span><span class="value">${item.nationalId}</span>`;
+                    html += `<span class="label">ردیف:</span><span class="value">${item.row}</span>`;
+                }
+                html += `</div>`;
+            });
+
+            if (isAdmin) {
+                html += `<div class="admin-hint">🔑 شما به عنوان مدیر وارد شده‌اید، تمام اطلاعات نمایش داده می‌شود.</div>`;
+            }
+
+            contactResult.innerHTML = html;
+        }
+
+        // --------------------------------------------------------------
+        //  Login / Logout
+        // --------------------------------------------------------------
+        function handleLogin() {
+            const code = loginSelect.value;
+            const password = loginPassword.value.trim();
+
+            if (!code) {
+                loginError.style.display = 'block';
+                loginError.textContent = '❌ لطفاً نام خود را از لیست انتخاب کنید.';
+                return;
+            }
+
+            const emp = getEmployeeByCode(code);
+            if (!emp) {
+                loginError.style.display = 'block';
+                loginError.textContent = '❌ کارمند یافت نشد.';
+                return;
+            }
+
+            if (password !== emp.password) {
+                loginError.style.display = 'block';
+                loginError.textContent = '❌ نام یا رمز اشتباه است.';
+                return;
+            }
+
+            loginError.style.display = 'none';
+            currentEmployee = emp;
+            isAdmin = false;
+            formulaVisible = false;
+            lastG = lastH = lastI = lastJ = null;
+
+            displayEmployeeInfo(emp);
+            loginSection.classList.add('hidden');
+            mainContent.classList.remove('hidden');
+            adminSelector.style.display = 'none';
+            adminMileagePanel.style.display = 'none';
+            adminLogoutBtn.classList.add('hidden');
+            logoutBtn.classList.remove('hidden');
+            formulaPassword.value = '';
+            resultK.textContent = '—';
+            resultTotal.textContent = '—';
+            renderFormula();
+        }
+
+        function handleAdminLogin() {
+            const user = adminUser.value.trim();
+            const pass = adminPass.value.trim();
+
+            if (user === ADMIN_USER && pass === ADMIN_PASS) {
+                adminLoginError.style.display = 'none';
+                adminLoginBox.style.display = 'none';
+                isAdmin = true;
+                formulaVisible = false;
+                lastG = lastH = lastI = lastJ = null;
+
+                loginSection.classList.add('hidden');
+                mainContent.classList.remove('hidden');
+                adminSelector.style.display = 'block';
+                adminMileagePanel.style.display = 'block';
+                logoutBtn.classList.add('hidden');
+                adminLogoutBtn.classList.remove('hidden');
+
+                populateAdminSelect();
+                renderAdminMileageTable();
+
+                if (employees.length > 0) {
+                    adminEmpSelect.value = employees[0].code;
+                    currentEmployee = employees[0];
+                    displayEmployeeInfo(currentEmployee);
+                }
+                formulaPassword.value = '';
+                resultK.textContent = '—';
+                resultTotal.textContent = '—';
+                renderFormula();
+            } else {
+                adminLoginError.style.display = 'block';
+            }
+        }
+
+        function logout() {
+            currentEmployee = null;
+            isAdmin = false;
+            formulaVisible = false;
+            lastG = lastH = lastI = lastJ = null;
+
+            mainContent.classList.add('hidden');
+            loginSection.classList.remove('hidden');
+            adminLoginBox.style.display = 'none';
+            adminSelector.style.display = 'none';
+            adminMileagePanel.style.display = 'none';
+            adminLogoutBtn.classList.add('hidden');
+            logoutBtn.classList.remove('hidden');
+
+            loginPassword.value = '';
+            adminUser.value = '';
+            adminPass.value = '';
+            loginError.style.display = 'none';
+            adminLoginError.style.display = 'none';
+            formulaPassword.value = '';
+            resultK.textContent = '—';
+            resultTotal.textContent = '—';
+        }
+
+        function adminLogout() {
+            logout();
+        }
+
+        // --------------------------------------------------------------
+        //  Calc / Reset / Formula
+        // --------------------------------------------------------------
+        function handleCalc() {
+            if (!currentEmployee) return;
+
+            const G = parseFloat(inputG.value) || 0;
+            const H = parseFloat(inputH.value) || 0;
+            const I = parseFloat(inputI.value) || 0;
+            const J = parseFloat(inputJ.value) || 0;
+            const L = parseFloat(inputL.value) || 0;
+
+            lastG = G; lastH = H; lastI = I; lastJ = J;
+
+            const mileage = calculateMileageAmount(currentEmployee.formula, G, H, I, J);
+            const total = mileage + L;
+
+            resultK.innerHTML = `${formatNumber(mileage)} <span class="currency">ریال</span>`;
+            resultTotal.innerHTML = `${formatNumber(total)} <span class="currency">ریال</span>`;
+
+            flashElement(resultBox);
+            renderFormula();
+        }
+
+        function handleReset() {
+            inputG.value = '0';
+            inputH.value = '0';
+            inputI.value = '176';
+            inputJ.value = '0';
+            inputL.value = '0';
+            inputServis.value = '0';
+
+            lastG = lastH = lastI = lastJ = null;
+            resultK.textContent = '—';
+            resultTotal.textContent = '—';
+            renderFormula();
+        }
+
+        function handleShowFormula() {
+            if (!currentEmployee) {
+                formulaError.style.display = 'block';
+                formulaError.textContent = '❌ ابتدا وارد شوید.';
+                return;
+            }
+
+            const pass = formulaPassword.value.trim();
+            if (pass === currentEmployee.password) {
+                formulaVisible = true;
+                formulaError.style.display = 'none';
+                renderFormula();
+            } else {
+                formulaVisible = false;
+                formulaError.style.display = 'block';
+                formulaError.textContent = '❌ رمز اشتباه است. دوباره تلاش کنید.';
+                formulaDisplay.innerHTML = `<span class="en-hint">🔐 برای مشاهده فرمول، رمز را وارد کرده و کلیک کنید.</span>`;
+            }
+        }
+
+        // --------------------------------------------------------------
+        //  Button click effects (ripple + pop + glow)
+        // --------------------------------------------------------------
+        function addRippleEffect() {
+            const buttons = document.querySelectorAll('.btn, .btn-close-panel');
+            buttons.forEach(btn => {
+                btn.addEventListener('click', function (e) {
+                    const rect = this.getBoundingClientRect();
+                    const size = Math.max(rect.width, rect.height);
+                    const ripple = document.createElement('span');
+                    ripple.className = 'ripple';
+                    ripple.style.width = ripple.style.height = size + 'px';
+                    ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+                    ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+                    this.appendChild(ripple);
+
+                    setTimeout(() => ripple.remove(), 700);
+
+                    this.classList.remove('pop-anim');
+                    void this.offsetWidth;
+                    this.classList.add('pop-anim');
+                    setTimeout(() => this.classList.remove('pop-anim'), 600);
+                });
+            });
+        }
+
+        // --------------------------------------------------------------
+        //  Init
+        // --------------------------------------------------------------
+        function init() {
+            populateLoginSelect();
+            populateAdminSelect();
+
+            loginBtn.addEventListener('click', handleLogin);
+            loginPassword.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') handleLogin();
+            });
+
+            logoutBtn.addEventListener('click', logout);
+            adminLogoutBtn.addEventListener('click', adminLogout);
+
+            adminToggleLink.addEventListener('click', () => {
+                if (adminLoginBox.style.display === 'block') {
+                    adminLoginBox.style.display = 'none';
+                } else {
+                    adminLoginBox.style.display = 'block';
+                    adminLoginError.style.display = 'none';
+                }
+            });
+
+            adminLoginBtn.addEventListener('click', handleAdminLogin);
+            adminLoginCancel.addEventListener('click', () => {
+                adminLoginBox.style.display = 'none';
+                adminLoginError.style.display = 'none';
+                adminUser.value = '';
+                adminPass.value = '';
+            });
+            adminUser.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') handleAdminLogin();
+            });
+            adminPass.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') handleAdminLogin();
+            });
+
+            adminEmpSelect.addEventListener('change', () => {
+                const emp = getEmployeeByCode(adminEmpSelect.value);
+                if (emp) {
+                    currentEmployee = emp;
+                    displayEmployeeInfo(emp);
+                    formulaVisible = false;
+                    formulaPassword.value = '';
+                    resultK.textContent = '—';
+                    resultTotal.textContent = '—';
+                    renderFormula();
+                }
+            });
+
+            searchCodeBtn.addEventListener('click', searchEmployeeByCode);
+            searchCodeInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') searchEmployeeByCode();
+            });
+
+            contactSearchBtn.addEventListener('click', searchContact);
+            contactSearch.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') searchContact();
+            });
+
+            calcBtn.addEventListener('click', handleCalc);
+            resetBtn.addEventListener('click', handleReset);
+            showFormulaBtn.addEventListener('click', handleShowFormula);
+            formulaPassword.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') handleShowFormula();
+            });
+
+            closeMileagePanelBtn.addEventListener('click', () => {
+                adminMileagePanel.style.display = 'none';
+            });
+
+            addRippleEffect();
+        }
+
+        init();
+    </script>
+
+</body>
+</html>
